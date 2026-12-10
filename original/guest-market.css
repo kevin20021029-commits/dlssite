@@ -1,0 +1,9 @@
+.dls-guest-mode .navitem{text-decoration:none}
+.dls-guest-mode .dls-apply{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;margin-top:8px;border-radius:12px;background:var(--gold);color:var(--accent-ink);font-weight:680;text-align:center;text-decoration:none}
+.dls-guest-mode .dls-guest-stocks{margin-top:6px}
+.dls-guest-mode .dls-guest-stocks .tw-security{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+.dls-guest-mode .dls-guest-stocks .tw-security:last-child{border:0}
+.dls-guest-mode .dls-guest-stocks .tw-security span+span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.dls-guest-mode .dls-story p{line-height:1.6;margin:12px 0}
+.dls-guest-mode .dls-story h2{margin-top:22px}
+@media(max-width:700px){.dls-guest-mode .dls-apply{width:100%}}
