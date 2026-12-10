@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#171618">
+  <meta name="description" content="Compare three DLS mobile Home layouts and try a simulated account opening.">
+  <title>DLS · Product preview</title>
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="original-home.css">
+  <script src="onboard.js" defer></script>
+  <script src="agent-application.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="original-home.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="preview-controls" id="preview-controls" aria-label="Prototype controls"></aside>
+    <div class="device">
+      <main id="screen" tabindex="-1"></main>
+      <div id="dock"></div>
+    </div>
+  </div>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
