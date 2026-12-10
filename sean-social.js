@@ -2,22 +2,22 @@
   'use strict';
 
   const articles = [
-    {id:'byd', author:'Mei Chan', initials:'MC', tone:'sage', time:'12m', title:'What would make BYD’s Europe plans real?',
+    {id:'byd', topic:'BYD’s European expansion', author:'Mei Chan', initials:'MC', tone:'sage', time:'12m', title:'What would make BYD’s Europe plans real?',
       body:'I’m watching for a signed agreement, an investment amount and a production timetable. Which piece of evidence would change your view first?',
       cover:'byd', source:'Neuralfin Research', headline:'BYD’s Europe expansion: key facts', ticker:'01211.HK', category:'Research', likes:24,
       note:'The sample research note describes a potential French manufacturing site. It gives no signed agreement, investment amount or production date.',
       replies:[['Alex Wong','I’d start with the investment amount. It gives us something measurable.'],['Sofia Lau','A site announcement and the first production date can be a long way apart.'],['Leo Ng','I’ve added the next filing to my reading list.']]},
-    {id:'tencent', author:'Alex Wong', initials:'AW', tone:'lilac', time:'42m', title:'What will you look for in Tencent’s next earnings?',
+    {id:'tencent', topic:'Tencent’s gaming earnings', author:'Alex Wong', initials:'AW', tone:'lilac', time:'42m', title:'What will you look for in Tencent’s next earnings?',
       body:'I’m comparing repeat spending in existing games with revenue from new titles. Both can lift sales, but they tell different stories about player loyalty.',
       category:'Investor notes', ticker:'00700.HK', likes:17, cover:'games', source:'Alex’s notebook', headline:'Tencent’s results checklist',
       note:'Alex’s checklist tracks returning players, in-game spending and the mix of old and new titles. These are questions for the next release.',
       replies:[['Mei Chan','Repeat spending is my first stop. Then I look at the release calendar.']]},
-    {id:'waymo', author:'JurnWall', initials:'JW', tone:'sand', time:'1h', title:'What can one city tell us about robotaxi economics?',
+    {id:'waymo', topic:'Waymo’s robotaxi economics', author:'JurnWall', initials:'JW', tone:'sand', time:'1h', title:'What can one city tell us about robotaxi economics?',
       body:'Before comparing fleets, I’d like to see trips per vehicle, paid utilisation and cost per mile for the same city.',
       category:'Research', ticker:'GOOGL', likes:19, cover:'waymo', source:'JurnWall', headline:'Waymo’s rollout, city by city',
       note:'The sample article flags rollout challenges. It supplies no city-level margins or cost-per-ride figures.',
       replies:[['Sofia Lau','Paid miles divided by total miles would be a useful starting point.']]},
-    {id:'dividend', author:'Sofia Lau', initials:'SL', tone:'rose', time:'2h', title:'My checklist before an ex-dividend date',
+    {id:'dividend', topic:'dividend dates', author:'Sofia Lau', initials:'SL', tone:'rose', time:'2h', title:'My checklist before an ex-dividend date',
       body:'I put the ex-date, record date and payment date on one line before looking at the yield. They answer three different questions.',
       category:'Investor notes', ticker:'00941.HK', likes:11, cover:'calendar', source:'Sofia’s notebook', headline:'Reading a dividend calendar',
       note:'Sofia distinguishes when a share trades without the dividend, when the register is checked and when the payment is made.',
@@ -170,7 +170,10 @@
     if(type==='feed')change({feed:id==='discover'?'discover':'following',view:'feed'});
     else if(type==='filter'&&['All','Research','Investor notes'].includes(id))change({filter:id});
     else if(type==='thread'&&post)openPost(id);
-    else if(type==='source'&&post?.source)change({selected:id,view:'source'});
+    else if(type==='source'&&post?.source){
+      if(Sean.state.profile&&!post.mine)state.reads[id]=true;
+      change({selected:id,view:'source'});
+    }
     else if(type==='back')change({view:['source','comment'].includes(state.view)?'thread':'feed'});
     else if(type==='ask'&&post)Sean.openAgent('Summarize this post.',{kind:'post',id,title:post.title});
     else if(type==='write')gated({kind:'social-post',label:'write a post'});
@@ -208,9 +211,23 @@
   function activity(){
     const s=app();return {posts:s.posts.length,comments:s.comments.length,likes:Object.keys(s.likes).length,saved:Object.keys(s.saved).length,read:Object.keys(s.reads).length};
   }
+  function readingSummary(){
+    if(!Sean.state.profile)return 'You can browse the community as a guest. A profile lets you keep your reading history.';
+    const reads=app().reads, seen=allPosts().filter(p=>!p.mine&&reads[p.id]);
+    if(!seen.length)return 'You haven’t opened any community posts with this profile yet. Open a post in Following or Discover to start your reading history.';
+    const topics=[...new Set(seen.map(p=>p.topic||p.title))];
+    return 'You’ve opened '+seen.length+' distinct community '+(seen.length===1?'post':'posts')+'. Your reading has covered '+new Intl.ListFormat('en',{type:'conjunction'}).format(topics)+'.';
+  }
+  function savedSummary(){
+    if(!Sean.state.profile)return 'A profile lets you save posts and see them together in Account.';
+    const saved=Object.keys(app().saved).reverse().filter(id=>app().saved[id]).map(get).filter(Boolean);
+    if(!saved.length)return 'Your saved list is empty. Tap the bookmark on a community post to keep it in Account.';
+    const titles=saved.slice(0,3).map(p=>'“'+p.title+'”');
+    return 'You have '+saved.length+' saved '+(saved.length===1?'post':'posts')+'. '+new Intl.ListFormat('en',{type:'conjunction'}).format(titles)+(saved.length>3?' are among them.':'');
+  }
   function activityHTML(){
     const s=app(), entries=[...s.posts.map(p=>[p.id,'Your post',p.title]),...s.comments.map(c=>[c.postId,'Your comment',c.text]),...Object.keys(s.saved).map(id=>[id,'Saved',get(id)?.title])].filter(e=>e[2]);
     return '<div class="ss-activity">'+(entries.length?entries.map(([id,label,text])=>button('thread','Open '+label,idAttr(id)+' class="ss-activity-item"','<small>'+esc(label)+'</small><strong>'+esc(text)+'</strong>')).join(''):'<p class="ss-muted">Your posts, comments and saved research appear here.</p>')+'</div>';
   }
-  window.SeanSocial={render,act,submit,resume,ask,openPost,activity,activityHTML};
+  window.SeanSocial={render,act,submit,resume,ask,openPost,activity,activityHTML,readingSummary,savedSummary};
 })();

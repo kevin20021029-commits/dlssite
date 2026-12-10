@@ -80,6 +80,10 @@
     api().save();api().openGate();
     return false;
   }
+  function nextStepTitle(){
+    if(kyc().status !== 'in-progress' || !state().profile)return '';
+    return steps[nextIndex()]?.title || '';
+  }
   function openVault(){
     panel='vault'; vaultFromAccount=true;
     api().openGate();
@@ -224,5 +228,5 @@
     }
     redraw();return true;
   }
-  window.SeanAuth={start,render,act,submit,openVault};
+  window.SeanAuth={start,render,act,submit,openVault,nextStepTitle};
 })();

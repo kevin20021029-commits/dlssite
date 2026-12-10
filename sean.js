@@ -54,7 +54,8 @@
     const tab=state.tab, agent=esc(name()), person=state.profile?.name || '', first=person.split(/\s+/)[0];
     const mast='<div class="s-mast"><button type="button" class="s-persona" data-act="shell-agent" aria-label="Open conversation with '+agent+'">'+mark+'<span><b>'+agent+'</b><small>Your agent</small></span></button><button type="button" class="s-mini-restore" data-act="shell-expand">Expand</button><button type="button" class="s-avatar" data-act="shell-tab" data-id="account" aria-label="Open account">'+(person?(person==='Jamie Lee'?'<img alt="" src="jamie.webp">':esc(person.match(/\p{L}|\p{N}/u)?.[0]?.toUpperCase()||'•')):icon('account'))+'</button></div>';
     const h=$('sean-hero'); h.dataset.tab=tab;
-    if(tab==='account'){h.innerHTML=mast;return}
+    h.hidden=tab==='account';
+    if(h.hidden){h.innerHTML='';return}
     let title='', line='', place='Ask '+name()+' anything…', chips=[];
     if(tab==='home'){
       title=first?'Welcome back, '+first+'.':'Welcome to DLS.';
@@ -135,6 +136,7 @@
   function prompt(raw,ctx){
     const text=String(raw||'').trim();if(!text)return;
     context=ctx || context || {kind:state.tab,type:state.tab};addMessage('user',text);
+    if(context.kind==='account' && SeanAccount.ask(text))return;
     const q=text.toLowerCase();
     const command=q.replace(/^(?:(?:please|can you|could you)\s+)+/,'').trim();
     const wantsLike=/^like(?:\s+(?:this|that|the)(?:\s+post)?|\s+it)?[.!?]*$/.test(command);
@@ -173,9 +175,9 @@
       const welcome='<div class="s-message"><small class="s-speaker">'+esc(name())+'</small>What would you like to explore?</div>';
       const chat=state.thread.map(m=>'<div class="s-message '+(m.who==='user'?'user':'agent')+'"><small class="s-speaker">'+(m.who==='user'?'You':esc(name()))+'</small>'+esc(m.text)+'</div>').join('');
       let action='';
-      if(state.pending)action=btn(state.pending.level==='trade'?'Continue trading setup':'Continue profile setup','shell-resume','s-reentry','clock');
+      if(state.pending && context?.kind!=='account')action=btn(state.pending.level==='trade'?'Continue trading setup':'Continue profile setup','shell-resume','s-reentry','clock');
       else if(state.thread.length&&/portfolio appears/.test(state.thread.at(-1).text))action=btn('Open trading account','shell-open-account','s-reentry','lock');
-      view=(context?.title?'<div class="s-context">'+icon('book')+esc(context.title)+'</div>':'')+'<div class="s-history">'+(chat||welcome)+'</div>'+action+'<div class="s-dialog-footer">'+composer('Message '+name()+'…','shell-chat')+'</div>';
+      view=(context?.title?'<div class="s-context">'+icon('book')+esc(context.title)+'</div>':'')+'<div class="s-history">'+(chat||welcome)+'</div>'+action+(context?.kind==='account'?SeanAccount.promptButtons():'')+'<div class="s-dialog-footer">'+composer('Message '+name()+'…','shell-chat')+'</div>';
     }
     if(mode==='versions'){
       const home=location.protocol==='file:'?'index.html':'./';

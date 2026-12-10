@@ -28,6 +28,88 @@
     return '<header class="sc-profile">' + avatar + '<div><h1>' + escape(name) +
       '</h1><p>@' + escape(profile.handle.replace(/^@/, '')) + '</p></div></header>';
   }
+  const prompts = {
+    profile: ['Create a profile', 'Create a community profile'],
+    browse: ['What can I browse?', 'What can I browse as a guest?'],
+    reading: ['My reading recap', 'Which topics have I been reading?'],
+    saved: ['Show saved posts', 'Show my saved posts'],
+    resume: ['Continue application', 'Continue my trading application'],
+    status: ['Check application status', 'Check my application status'],
+    vault: ['Open my Vault', 'Open my Document Vault'],
+    orders: ['Check my orders', 'Check my recent orders']
+  };
+  function choices() {
+    const s = Sean.state;
+    if (!s.profile) return s.kyc.status === 'in-progress' ? ['resume','profile','browse'] : ['profile','browse'];
+    if (s.kyc.status === 'approved') return ['orders','vault','reading'];
+    if (s.kyc.status === 'pending') return ['status','vault','reading'];
+    if (s.kyc.status === 'in-progress') return ['resume','vault','reading'];
+    return ['reading','saved'];
+  }
+  function promptButtons() {
+    return '<div class="sc-chips" role="group" aria-label="Suggested account questions">' +
+      choices().map(id => {
+        const label = id === 'profile' && Sean.state.pending?.level === 'social' ? 'Continue my profile' : prompts[id][0];
+        return '<button type="button" data-act="account-prompt" data-id="' + id + '">' + escape(label) + '</button>';
+      }).join('') + '</div>';
+  }
+  function agentCard() {
+    const next = window.SeanAuth.nextStepTitle?.();
+    const status = next ? 'Up next · ' + next : Sean.state.kyc.status === 'pending' ? 'Your application is under review.' : '';
+    return '<section class="sc-agent" aria-label="Your account agent">' +
+      '<button type="button" class="sc-agent-open" data-act="shell-agent"><img src="logo.webp" alt="">' +
+      '<strong>Ask ' + escape(Sean.name()) + '</strong><span aria-hidden="true">›</span></button>' +
+      (status ? '<p class="sc-agent-status">' + escape(status) + '</p>' : '') + promptButtons() + '</section>';
+  }
+  function latestOrders() {
+    const { orders } = window.SeanTrade.accountSummary();
+    if (!orders.length) return 'You haven’t submitted a demo order yet. You can prepare one in Trade and review it before you confirm.';
+    const list = orders.slice(0, 3).map(o => o.side + ' ' + Number(o.quantity).toLocaleString('en-HK') +
+      ' shares of ' + o.security + ' · ' + o.type + ' · ' + o.status);
+    return (orders.length === 1 ? 'Your latest demo order' : 'Your latest demo orders') + '\n' + list.join('\n');
+  }
+  function ask(text) {
+    const q = String(text).trim().toLowerCase().replace(/[?.!]+$/, '');
+    const cues = {
+      profile: /^(?:create|continue|resume|set up) (?:my |a )?(?:community )?profile$/,
+      browse: /^(?:what can i (?:browse|do)(?: as a guest)?|browse as a guest)$/,
+      reading: /^(?:my reading recap|(?:summarize|recap|show) my reading(?: activity| history)?|(?:what|which) (?:topics )?have i been reading(?: about)?)$/,
+      saved: /^(?:show(?: me)? (?:my )?saved posts|what (?:posts )?have i saved)$/,
+      resume: /^(?:resume|continue) (?:my |the )?(?:trading )?application$/,
+      status: /^(?:check (?:my )?application status|what(?:’s|'s| is) (?:my |the )?application status)$/,
+      vault: /^(?:open|show)(?: me)? (?:my |the )?(?:document )?vault$/,
+      orders: /^(?:check|show)(?: me)? (?:my )?(?:latest |recent )?orders$/
+    };
+    const id = Object.keys(cues).find(key => cues[key].test(q));
+    if (!id) return false;
+    switch (id) {
+      case 'profile':
+        if (Sean.state.profile) Sean.say('Your community profile is ready. You can post, like and reply.');
+        else act('account-create');
+        break;
+      case 'browse':
+        Sean.say('You can read posts and replies in Home, explore quotes, news and the map in Markets, or browse stocks, funds and fixed coupon notes in Trade. Create a profile when you want to like, comment or post.');
+        break;
+      case 'reading': Sean.say(window.SeanSocial.readingSummary()); break;
+      case 'saved': Sean.say(window.SeanSocial.savedSummary()); break;
+      case 'resume':
+        if (approved()) Sean.say('Your demo trading account is already open.');
+        else tradingSetup();
+        break;
+      case 'status':
+        if (['pending','in-progress'].includes(Sean.state.kyc.status)) tradingSetup();
+        else Sean.say(approved() ? 'Your demo trading account is approved.' : 'You haven’t started a trading application.');
+        break;
+      case 'vault':
+        if (Sean.state.profile && Sean.state.kyc.status !== 'none') window.SeanAuth.openVault();
+        else Sean.say('Your private Document Vault opens when you start a trading application.');
+        break;
+      case 'orders':
+        Sean.say(approved() ? latestOrders() : 'Your order history will appear after you open a trading account and confirm your first demo order.');
+        break;
+    }
+    return true;
+  }
   function tradingRow() {
     const status = Sean.state.kyc?.status;
     if (approved()) {
@@ -58,15 +140,12 @@
   function overview() {
     const profile = Sean.state.profile;
     if (!profile) {
-      const alreadyStarted = Sean.state.pending?.level === 'social';
-      return '<header class="sc-guest"><img src="logo.webp" class="sc-guest-mark" alt=""><h1>Your profile</h1>' +
-        '<p>Post, like and join discussions with a community profile.</p>' +
-        button('account-create', alreadyStarted ? 'Resume profile setup' : 'Create a profile', 'sc-account-primary') +
-        button('account-browse', 'Keep browsing', 'sc-account-text') + '</header>' +
+      return '<header class="sc-profile sc-profile-guest"><div><h1>Your profile</h1><p>You’re browsing as a guest.</p></div>' +
+        button('account-browse', 'Keep browsing', 'sc-account-text') + '</header>' + agentCard() +
         group('Trading account', tradingRow()) + preferences();
     }
     const stats = window.SeanSocial.activity();
-    return profileCard(profile) +
+    return profileCard(profile) + agentCard() +
       group('Community activity', '<dl class="sc-metrics">' + metric('Read', stats.read) +
         metric('Posted', stats.posts) + metric('Comments', stats.comments) + metric('Liked', stats.likes) + '</dl>') +
       group('Posts, comments & saves', window.SeanSocial.activityHTML()) +
@@ -127,8 +206,13 @@
     if (intent?.kind === 'account-trade-ready' && approved()) { Sean.go('trade'); return true; }
     return false;
   }
-  function act(action) {
+  function act(action, element) {
     switch(action) {
+      case 'account-prompt': {
+        const id = element?.dataset.id;
+        if (choices().includes(id)) Sean.openAgent(prompts[id][1], {kind:'account',type:'account'});
+        return true;
+      }
       case 'account-create': {
         const pending = Sean.state.pending;
         const intent = pending?.level === 'social' && pending.intent ? pending.intent :
@@ -177,5 +261,5 @@
     revealCard = false;
     if (Sean.state.tab === 'account') Sean.render();
   });
-  window.SeanAccount = {render,act,submit,resume};
+  window.SeanAccount = {render,act,submit,resume,ask,promptButtons};
 })();

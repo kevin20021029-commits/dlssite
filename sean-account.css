@@ -58,3 +58,21 @@
 .sc-order-list li b { color:#efd09b; font-size:.85rem; font-weight:550; }
 .sc-account-group+.sc-account-primary { margin-top:20px; }
 @media(max-width:350px){ .sc-metrics>div { padding:0 5px; } .sc-metrics dt { font-size:.73rem; } }
+
+.sc-profile-guest { justify-content:space-between; gap:8px; }
+.sc-account .sc-profile-guest .sc-account-text { flex:none; }
+.sc-profile { border-bottom:0; padding-bottom:14px; }
+.sc-agent { background:linear-gradient(125deg,#322b27,#272324 72%); border:1px solid #56493e; border-radius:15px; padding:7px 13px 13px; }
+.sc-agent-open { width:100%; display:flex; align-items:center; gap:9px; border:0; padding:4px 0; background:transparent; text-align:left; color:#f7ecda; min-height:44px; }
+.sc-agent-open img { width:25px; height:25px; }
+.sc-agent-open strong { flex:1; overflow-wrap:anywhere; font-size:1rem; }
+.sc-agent-open span { color:var(--sc-primary); font-size:1.35rem; }
+.sc-account .sc-agent-status { margin:0 0 8px; color:var(--sc-muted); font-size:.89rem; }
+.sc-chips { display:flex; flex-wrap:wrap; gap:6px 8px; }
+.sc-chips button { min-height:44px; padding:7px 12px; max-width:100%; border-radius:11px; border:1px solid #776349; background:#342f2b; color:#f4d9ad; font:inherit; font-size:.9rem; font-weight:560; line-height:1.2; text-align:left; }
+.sc-chips button:hover,.sc-chips button:focus-visible { background:#473b2c; border-color:#e4c28c; }
+.s-dbody>.sc-chips { margin:8px 0 14px; }
+@media(max-width:760px){
+  .s-content:has(.sc-account){padding-inline:0;}
+  .sc-account{padding-top:calc(8px + env(safe-area-inset-top));}
+}
