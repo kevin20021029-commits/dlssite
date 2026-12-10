@@ -262,3 +262,6 @@ h3 { font-size: 1.06rem; }
 
 .full-demo-entry {display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem}
 .preview-controls a.mobile-entry {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.control-group [aria-label="Home design"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.control-group [aria-label="Home design"] button { min-width: 0; white-space: normal; }
+@media (min-width:460px) and (max-width:740px) { .control-group [aria-label="Home design"] { grid-template-columns: repeat(4,minmax(0,1fr)); } }

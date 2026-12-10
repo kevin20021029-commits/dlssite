@@ -1,0 +1,44 @@
+.sa-flow { --sa-accent: #e5c48e; --sa-line: #49423e; --sa-muted: #c7bdb1; color: #f5f1e9; padding: .25rem 0 .7rem; }
+.sa-flow *, .sa-flow *::before, .sa-flow *::after { box-sizing: border-box; }
+.sa-kicker { display: flex; align-items: center; gap: .48rem; color: var(--sa-accent); font-size: .84rem; font-weight: 600; }
+.sa-kicker svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.sa-title { font-size: clamp(1.54rem, 5vw, 2rem); line-height: 1.12; letter-spacing: -.043em; margin: .55rem 0 .8rem; }
+.sa-copy { font-size: 1rem; line-height: 1.58; color: #d8d0c7; margin: .4rem 0 1rem; }
+.sa-flow :is(button,input,select,summary):focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 3px; }
+.sa-flow button { font: inherit; cursor: pointer; }
+.sa-actions, .sa-form { display: grid; gap: .65rem; margin: .8rem 0 .35rem; }
+.sa-form { gap: .85rem; }
+.sa-action { display: block; width: 100%; min-height: 46px; border: 1px solid #e5c48e; background: #e5c48e; color: #271e12; border-radius: 11px; padding: .7rem .9rem; font-weight: 650!important; line-height: 1.3; text-align: center; }
+.sa-action:hover { background: #f1d7ac; }
+.sa-action-secondary { color: #f0dfc0; border-color: #584c3d; background: #2c2826; }
+.sa-action-secondary:hover { background: #38302b; }
+.sa-link { padding: .6rem .35rem; min-height: 44px; color: var(--sa-accent); background: transparent; border: 0; text-decoration: underline; text-decoration-color: #79674d; text-underline-offset: .2rem; margin-right: .75rem; font-size: .9rem!important; }
+.sa-field { display: grid; gap: .4rem; min-width: 0; }
+.sa-field>span, .sa-facts dt { color: var(--sa-muted); font-size: .91rem; }
+.sa-field :is(input, select) { min-width: 0; width: 100%; border: 1px solid var(--sa-line); border-radius: 9px; background-color: #282527; color: #f5f1e9; min-height: 46px; font: inherit; padding: .6rem .8rem; }
+.sa-field select { color-scheme: dark; }
+.sa-personalize summary { color: var(--sa-accent); min-height: 40px; padding: .5rem 0; cursor: pointer; }
+.sa-personalize[open] { padding-bottom: .15rem; }
+.sa-vault-files, .sa-record { border: 1px solid var(--sa-line); border-radius: 12px; background: #252224; overflow: hidden; margin: .8rem 0; }
+.sa-record { padding: .15rem .9rem; }
+.sa-vault-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: .7rem; align-items: center; width: 100%; text-align: left; background: transparent; border: 0; color: inherit; padding: .85rem .8rem; }
+.sa-vault-row + .sa-vault-row, .sa-facts>div + div { border-top: 1px solid #403936; }
+.sa-vault-row strong, .sa-vault-row small { display: block; }
+.sa-vault-row small { font-size: .8rem; color: var(--sa-muted); line-height: 1.45; margin-top: .2rem; }
+.sa-file-icon { display: grid; place-items: center; border-radius: 9px; width: 36px; height: 40px; background: #3b3128; color: var(--sa-accent); }
+.sa-file-icon svg { width: 20px; }
+.sa-status, .sa-note { font-size: .82rem; color: var(--sa-muted); line-height: 1.45; }
+.sa-status { color: var(--sa-accent); }
+.sa-note { display:block; margin:.75rem 0 .4rem; }
+.sa-facts { margin: 0; }
+.sa-facts>div { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .65rem 0; }
+.sa-facts :is(dt,dd) { margin: 0; }
+.sa-facts dd { text-align: right; font-size: .95rem; overflow-wrap: anywhere; }
+.sa-consent { display: grid; grid-template-columns: 20px 1fr; align-items: start; gap: .6rem; line-height: 1.45; color: #ded6cb; }
+.sa-consent input { width: 18px; height: 18px; margin: 2px 0; accent-color: var(--sa-accent); }
+.sa-progress { display: flex; gap: 5px; margin: 0 0 .85rem; }
+.sa-progress i { flex: 1; height: 3px; border-radius: 4px; background: #48413c; }
+.sa-progress i.done { background: #b59766; }
+.sa-progress i.current { background: #e5c48e; }
+.sa-face { height: 111px; background: radial-gradient(ellipse at center, #3b332c 0%, #282524 65%); border: 1px solid var(--sa-line); border-radius: 12px; margin-bottom: .7rem; display:grid; place-items:center; }
+.sa-face svg { stroke: var(--sa-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; width: 85px; height: 85px; }

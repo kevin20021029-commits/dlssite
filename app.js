@@ -10,7 +10,12 @@ try {
 }
 if (!homeDesigns.some(([value]) => value === state.version)) state.version = defaultState.version;
 
-const sharedOpeningLinks = { '#application': 'guest.html#apply', '#guided-opening': 'guest.html#apply-manual' };
+const requestedLayout = new URLSearchParams(location.search).get('layout');
+if (homeDesigns.some(([key]) => key === requestedLayout)) {
+  state.version = requestedLayout;
+  persist();
+}
+const sharedOpeningLinks = { '#sean': 'sean.html#home', '#application': 'guest.html#apply', '#guided-opening': 'guest.html#apply-manual' };
 if (Object.hasOwn(sharedOpeningLinks, location.hash)) location.replace(sharedOpeningLinks[location.hash]);
 const openingRoutes = { '#application-preview': 'agent-onboarding', '#guided-preview': 'onboarding' };
 const openingViews = { 'agent-onboarding': '#application-preview', onboarding: '#guided-preview' };
@@ -99,7 +104,7 @@ function renderControls() {
     '<div class="mobile-only">' + launch + '</div></div>' +
     (opening
       ? segments('Account opening', 'opening-flow', view, [['agent-onboarding', 'Agent-assisted'], ['onboarding', 'Guided']])
-      : segments('Home design', 'select-version', state.version, homeDesigns)) +
+      : segments('Home design', 'select-version', state.version, [...homeDesigns, ['sean', "Sean's new idea"]])) +
     (view === 'home' && state.version === 'B' ? segments('Visit', 'select-visit', state.visit, [[1, 'First visit'], [2, 'Quiet return'], [3, 'New update']]) : '') +
     (view === 'home' && state.version === 'B' && state.visit === 3 ? segments('Update to show', 'select-update', state.update, [['filing', 'BYD filing'], ['order', 'Draft order']]) : '') +
     '<nav class="full-demo-entry" aria-label="Full app previews"><a href="guest.html#browse">Explore as a guest</a><a href="' + investorRoute('home') + '">Open investor demo</a></nav>' +
@@ -309,7 +314,7 @@ document.addEventListener('click', event => {
       navigate(value);
       document.querySelector('[data-action="opening-flow"][aria-pressed="true"]')?.focus({ preventScroll: true });
     },
-    'select-version': () => selectHome('version', value),
+    'select-version': () => value === 'sean' ? location.assign('sean.html#home') : selectHome('version', value),
     'select-visit': () => selectHome('visit', Number(value)),
     'select-update': () => selectHome('update', value),
     'agent-open': () => openAgent(value),

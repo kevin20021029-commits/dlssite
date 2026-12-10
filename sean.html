@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#191718"><meta name="color-scheme" content="dark">
+<title>Sean's new idea · DLS</title><meta name="description" content="Explore community, markets and trading with your personal DLS Agent. An interactive demo with sample data.">
+<script>if(location.pathname.endsWith('/sean/'))history.replaceState(null,'',location.pathname.slice(0,-1)+location.search+location.hash);</script>
+<link rel="icon" href="logo.webp"><link rel="stylesheet" href="sean.css"><link rel="stylesheet" href="sean-social.css"><link rel="stylesheet" href="sean-markets.css"><link rel="stylesheet" href="sean-trade.css"><link rel="stylesheet" href="sean-auth.css"><link rel="stylesheet" href="sean-account.css">
+<script defer src="original/pulse-data.js"></script><script defer src="original/market.js"></script><script defer src="original/funds.js"></script><script defer src="original/fcn.js"></script>
+<script defer src="sean-social.js"></script><script defer src="sean-markets.js"></script><script defer src="sean-trade.js"></script><script defer src="sean-auth.js"></script><script defer src="sean-account.js"></script><script defer src="sean.js"></script>
+</head><body>
+<a class="s-skip" href="#sean-main">Skip to content</a>
+<div class="s-layout">
+<aside class="s-rail" aria-label="Workspace sidebar" id="sean-rail"></aside>
+<main id="sean-main" class="s-main" tabindex="-1">
+<header id="sean-hero" class="s-hero"></header>
+<div class="s-mini-space"><button type="button" id="sean-mini" class="s-mini" data-act="shell-agent" hidden></button></div>
+<div id="sean-content" class="s-content"></div>
+</main>
+<aside class="s-aside" id="sean-aside" aria-label="More to explore"></aside>
+</div>
+<nav id="sean-mobile" class="s-mobile" aria-label="Main navigation"></nav>
+<dialog class="s-dialog" id="sean-dialog" aria-labelledby="sean-dialog-title"><div class="s-dhead" id="sean-dialog-head"></div><div class="s-dbody" id="sean-dialog-body"></div></dialog>
+<div role="status" aria-live="polite" id="sean-toast" class="s-toast"></div>
+</body></html>

@@ -5,6 +5,10 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/sean",
+      "destination": "/sean.html"
+    },
+    {
       "source": "/guest",
       "destination": "/guest.html"
     },
