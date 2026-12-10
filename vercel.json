@@ -7,6 +7,14 @@
     {
       "source": "/guest",
       "destination": "/guest.html"
+    },
+    {
+      "source": "/original",
+      "destination": "/original/index.html"
+    },
+    {
+      "source": "/original/index",
+      "destination": "/original/index.html"
     }
   ]
 }

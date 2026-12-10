@@ -15,8 +15,7 @@ if (Object.hasOwn(sharedOpeningLinks, location.hash)) location.replace(sharedOpe
 const openingRoutes = { '#application-preview': 'agent-onboarding', '#guided-preview': 'onboarding' };
 const openingViews = { 'agent-onboarding': '#application-preview', onboarding: '#guided-preview' };
 const fullAppTabs = ['markets', 'trade', 'account'];
-function fullAppURL(page) { return 'original/index.html#' + page; }
-if (fullAppTabs.includes(location.hash.slice(1))) location.replace(fullAppURL(location.hash.slice(1)));
+if (fullAppTabs.includes(location.hash.slice(1))) location.replace(investorRoute(location.hash.slice(1)));
 let view = openingRoutes[location.hash] || 'home';
 if (view === 'agent-onboarding') {
   state.applicationVisited = true;
@@ -103,7 +102,7 @@ function renderControls() {
       : segments('Home design', 'select-version', state.version, homeDesigns)) +
     (view === 'home' && state.version === 'B' ? segments('Visit', 'select-visit', state.visit, [[1, 'First visit'], [2, 'Quiet return'], [3, 'New update']]) : '') +
     (view === 'home' && state.version === 'B' && state.visit === 3 ? segments('Update to show', 'select-update', state.update, [['filing', 'BYD filing'], ['order', 'Draft order']]) : '') +
-    '<nav class="full-demo-entry" aria-label="Full app previews"><a href="guest.html#browse">Explore as a guest</a><a href="original/index.html#home">Open investor demo</a></nav>' +
+    '<nav class="full-demo-entry" aria-label="Full app previews"><a href="guest.html#browse">Explore as a guest</a><a href="' + investorRoute('home') + '">Open investor demo</a></nav>' +
     '<div class="desktop-only">' + launch + '<p class="preview-notice">This click-through simulates Agent replies, order review and identity verification.</p></div>';
 }
 
@@ -119,7 +118,7 @@ function bottomNavigation() {
   const dockComposer = view === 'agent' || (state.version === 'B' && (view !== 'home' || state.visit !== 1));
   return (dockComposer ? '<div class="dock-pad">' + composer() + '</div>' : '') +
     '<nav class="bottom-nav" aria-label="App tabs">' + items.map(([key, title]) => fullAppTabs.includes(key) ?
-      '<a href="' + fullAppURL(key) + '">' + icon(key) + '<span>' + title + '</span></a>' : '<button type="button" data-action="navigate" data-value="' +
+      '<a href="' + investorRoute(key) + '">' + icon(key) + '<span>' + title + '</span></a>' : '<button type="button" data-action="navigate" data-value="' +
       key + '"' + (view === key ? ' aria-current="page"' : '') + '>' +
       (key === 'agent' ? mark('') : icon(key)) + '<span>' + title + '</span></button>').join('') + '</nav>';
 }
@@ -351,6 +350,8 @@ function focusApplicationStep() {
 }
 
 window.addEventListener('hashchange', () => {
+  const page = location.hash.slice(1);
+  if (fullAppTabs.includes(page)) { location.replace(investorRoute(page)); return; }
   if (Object.hasOwn(sharedOpeningLinks, location.hash)) { location.assign(sharedOpeningLinks[location.hash]); return; }
   const next = openingRoutes[location.hash];
   if (next) navigate(next);

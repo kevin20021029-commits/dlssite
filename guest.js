@@ -22,7 +22,7 @@
   const quoteNames = { '1211':'BYD', '0700':'Tencent', '9988':'Alibaba', '0941':'China Mobile', '01709':'DL Holdings', GOOGL:'Alphabet', AAPL:'Apple' };
   const approved = () => s.member && s.submitted && s.demoApproved;
   function originalUrl(dest, funded = approved()) {
-    return 'original/index.html' + (funded ? '' : '?guest=1') + '#' + dest;
+    return investorRoute(dest, !funded);
   }
   let tradingOrigin = 'quote';
   try {
