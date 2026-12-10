@@ -254,3 +254,11 @@ h3 { font-size: 1.06rem; }
 .ak-vault-heading .text-button { flex: none; font-size: .84rem; }
 .ak-vault > p { font-size: .88rem; }
 .ak-vault .ak-check { padding-block: 8px; }
+
+.bottom-nav a {flex:1;display:flex;gap:4px;align-items:center;justify-content:center;flex-direction:column;min-height:53px;min-width:0;font-weight:600;font-size:.69rem;color:var(--muted);text-decoration:none;}
+.full-demo-entry {margin:.45rem 0}
+.full-demo-entry a {display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:.9rem;text-underline-offset:.18em}
+@media (max-width:700px){.full-demo-entry {margin:0}.full-demo-entry a{min-height:32px;font-size:.84rem}}
+
+.full-demo-entry {display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem}
+.preview-controls a.mobile-entry {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}

@@ -10,8 +10,13 @@ try {
 }
 if (!homeDesigns.some(([value]) => value === state.version)) state.version = defaultState.version;
 
-const openingRoutes = { '#application': 'agent-onboarding', '#guided-opening': 'onboarding' };
-const openingViews = { 'agent-onboarding': '#application', onboarding: '#guided-opening' };
+const sharedOpeningLinks = { '#application': 'guest.html#apply', '#guided-opening': 'guest.html#apply-manual' };
+if (Object.hasOwn(sharedOpeningLinks, location.hash)) location.replace(sharedOpeningLinks[location.hash]);
+const openingRoutes = { '#application-preview': 'agent-onboarding', '#guided-preview': 'onboarding' };
+const openingViews = { 'agent-onboarding': '#application-preview', onboarding: '#guided-preview' };
+const fullAppTabs = ['markets', 'trade', 'account'];
+function fullAppURL(page) { return 'original/index.html#' + page; }
+if (fullAppTabs.includes(location.hash.slice(1))) location.replace(fullAppURL(location.hash.slice(1)));
 let view = openingRoutes[location.hash] || 'home';
 if (view === 'agent-onboarding') {
   state.applicationVisited = true;
@@ -89,7 +94,7 @@ function renderControls() {
   const other = view !== 'home';
   const launch = other
     ? action('Back to Home', 'navigate', 'home', 'secondary mobile-entry')
-    : action('Account opening', 'navigate', 'agent-onboarding', 'secondary mobile-entry');
+    : '<a class="secondary mobile-entry" href="guest.html#apply">Open trading account</a>';
   const opening = Boolean(openingViews[view]);
   return '<div class="preview-heading">' + mark('') + '<div><strong>DLS product preview</strong><p>Sample data</p></div>' +
     '<div class="mobile-only">' + launch + '</div></div>' +
@@ -98,6 +103,7 @@ function renderControls() {
       : segments('Home design', 'select-version', state.version, homeDesigns)) +
     (view === 'home' && state.version === 'B' ? segments('Visit', 'select-visit', state.visit, [[1, 'First visit'], [2, 'Quiet return'], [3, 'New update']]) : '') +
     (view === 'home' && state.version === 'B' && state.visit === 3 ? segments('Update to show', 'select-update', state.update, [['filing', 'BYD filing'], ['order', 'Draft order']]) : '') +
+    '<nav class="full-demo-entry" aria-label="Full app previews"><a href="guest.html#browse">Explore as a guest</a><a href="original/index.html#home">Open investor demo</a></nav>' +
     '<div class="desktop-only">' + launch + '<p class="preview-notice">This click-through simulates Agent replies, order review and identity verification.</p></div>';
 }
 
@@ -112,7 +118,8 @@ function bottomNavigation() {
   const items = [['home','Home'], ['markets','Markets'], ...(state.version !== 'B' && view !== 'agent' ? agentItem : []), ['trade','Trade'], ['account','My Account']];
   const dockComposer = view === 'agent' || (state.version === 'B' && (view !== 'home' || state.visit !== 1));
   return (dockComposer ? '<div class="dock-pad">' + composer() + '</div>' : '') +
-    '<nav class="bottom-nav" aria-label="App tabs">' + items.map(([key, title]) => '<button type="button" data-action="navigate" data-value="' +
+    '<nav class="bottom-nav" aria-label="App tabs">' + items.map(([key, title]) => fullAppTabs.includes(key) ?
+      '<a href="' + fullAppURL(key) + '">' + icon(key) + '<span>' + title + '</span></a>' : '<button type="button" data-action="navigate" data-value="' +
       key + '"' + (view === key ? ' aria-current="page"' : '') + '>' +
       (key === 'agent' ? mark('') : icon(key)) + '<span>' + title + '</span></button>').join('') + '</nav>';
 }
@@ -225,23 +232,14 @@ function renderMarkets() {
 function renderAccount() {
   return '<section class="flow"><header class="section-head"><p class="eyebrow">My Account</p><h1>Jamie Lee</h1></header>' +
     '<div class="panel stack"><h2>Trading account application</h2>' +
-    action(state.applicationVisited ? 'View application with Atlas' : onboardingEntryLabel(), 'navigate', 'agent-onboarding', 'primary', 'shield') + '</div>' +
+    '<a class="primary" href="guest.html#apply">Open trading account</a>' + '</div>' +
     '<div class="panel stack"><h2>Decision History</h2><p class="muted">' +
     (state.order === 'submitted' ? 'Sample confirmation · 01709.HK buy limit order' : 'Your confirmed sample order will appear here.') +
     '</p></div></section>';
 }
 
-function renderHomeWithApplication() {
-  if (!state.applicationVisited) return renderHome();
-  const { title, detail } = agentApplicationStatus();
-  const resume = '<div class="ak-home-return"><button type="button" class="ak-resume row" data-action="navigate" data-value="agent-onboarding">' +
-    mark('agent-mark-small') + '<span><strong>' + escapeHTML(title) + '</strong><small>' + escapeHTML(detail) + '</small></span>' +
-    icon('chevron') + '</button></div>';
-  return resume + renderHome();
-}
-
 function renderApp() {
-  const screens = { home: renderHomeWithApplication, agent: renderAgent, source: renderSource, trade: renderTrade,
+  const screens = { home: renderHome, agent: renderAgent, source: renderSource, trade: renderTrade,
     markets: renderMarkets, account: renderAccount, onboarding: renderOnboarding, 'agent-onboarding': renderAgentApplication };
   const main = document.getElementById('screen');
   const oldScroll = main.scrollTop;
@@ -353,6 +351,7 @@ function focusApplicationStep() {
 }
 
 window.addEventListener('hashchange', () => {
+  if (Object.hasOwn(sharedOpeningLinks, location.hash)) { location.assign(sharedOpeningLinks[location.hash]); return; }
   const next = openingRoutes[location.hash];
   if (next) navigate(next);
   else if (openingViews[view]) navigate('home');

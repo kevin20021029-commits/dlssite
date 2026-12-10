@@ -183,7 +183,7 @@ const { renderAgentApplication, handleAgentApplication, agentApplicationStatus }
     return '<section class="ak-shell flow" aria-label="Agent-assisted account opening">' +
       '<nav class="ak-top row" aria-label="Application navigation">' +
       control('Home', 'back', '', 'text-button') + '<span class="badge">Sample data</span></nav>' +
-      header() + (sheetContent || (atlas() + vaultCard() +
+      header() + '<a class="text-button" href="guest.html">Try onboarding from a guest account</a>' + (sheetContent || (atlas() + vaultCard() +
         '<section class="ak-checks" aria-label="Face verification status">' + faceRow() + '</section>' +
         '<nav class="ak-actions row" aria-label="Application tools">' +
         (!application.submitted && application.captured ? control('Edit details', 'panel', 'confirm', 'text-button') : '') +
