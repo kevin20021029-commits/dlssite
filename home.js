@@ -1,216 +1,153 @@
-const homePrompts = {
-  portfolio: 'Summarize my portfolio today.',
-  news: 'Show me today’s important market news.',
-  order: 'Prepare an order for 01709.HK.',
-  review: 'Review my draft limit order for 01709.HK.',
-  claim: 'What’s confirmed about BYD’s plans in France?',
-  filing: 'Show me the filing behind this update.',
-  watch: 'Show my BYD filing watch.'
-};
+function isSharedTrade(post) {
+  return post.kind === 'purchase' || post.kind === 'sale';
+}
 
-const homeStories = {
-  byd: {
-    initials: 'MC',
-    author: 'Mei Chan',
-    time: '12m ago',
-    title: 'What would count as a commitment from BYD?',
-    image: 'byd.webp',
-    source: 'France expansion · 01211.HK',
-    detail: 'Neuralfin Research · sample coverage',
-    replies: '3 replies',
-    comment: 'Ravi · I’m looking for a signed site agreement or a disclosed investment amount.'
-  },
-  waymo: {
-    initials: 'NT',
-    author: 'Noah Tan',
-    time: '35m ago',
-    title: 'What could speed up Waymo’s rollout?',
-    image: 'waymo.webp',
-    source: 'Robotaxi rollout · GOOGL',
-    detail: 'JurnWall · sample coverage',
-    replies: '2 replies',
-    comment: 'Mei · City-by-city approvals are the first thing I’d check.'
+function feedStockQuote(post) {
+  const symbol = post.ticker;
+  if (!Object.hasOwn(STOCKS, symbol)) return '';
+  const stock = STOCKS[symbol];
+  const code = marketCode(symbol);
+  const amount = marketAmount(symbol, stock.price);
+  const move = marketSign(stock.change);
+  const label = 'Open demo quote for ' + stock.name + ', ' + code + ', ' + amount + ', ' + move;
+  return `<button type="button" class="feed-stock" onclick="openQuote(${esc(JSON.stringify(symbol))})" aria-label="${esc(label)}">
+    <span class="feed-stock-name">${esc(stock.name)} <small>${esc(code)}</small></span>
+    <span class="feed-stock-price">${esc(amount)}</span>
+    <b class="${stock.change < 0 ? 'down' : 'up'}">${esc(move)}</b>
+  </button>`;
+}
+
+function feedThreadPreview(post) {
+  const reply = added(post.id).at(-1) || post.comments[0];
+  if (!reply) return '';
+  const [person, text] = reply;
+  const name = person === 'me' ? 'You' : people[person][0];
+  return `<button type="button" class="feed-reply" onclick="openPost(${esc(JSON.stringify(post.id))}, 'discussion')">
+    <span class="feed-reply-content"><strong>${esc(name)}</strong> ${esc(text)}</span>
+    <span class="visually-hidden">Open discussion on ${esc(post.title)}</span>
+  </button>`;
+}
+
+function followingStory(post) {
+  const id = esc(JSON.stringify(post.id));
+  const author = esc(JSON.stringify(post.who));
+  const trade = isSharedTrade(post);
+  const name = post.who === 'me' ? 'You' : people[post.who][0];
+  const count = post.comments.length + added(post.id).length;
+  const editorial = Boolean(discoverArt[post.id]);
+  const excerptId = esc('sh-excerpt-' + post.id);
+  const provenance = post.tradeOrigin === 'demo-order' ? 'Shared from a demo order' : 'Self-reported';
+  const activity = trade ? provenance : post.kind === 'comment' ? 'Commented' : editorial ? 'Shared a story' : 'Posted';
+  let content;
+  if (editorial) {
+    content = `<span class="sh-title" id="${excerptId}">${esc(post.text)}</span>
+      <span class="sh-reference"><span class="sh-reference-cover">${discoverPicture(post)}</span>
+        <span class="sh-reference-copy"><span>${esc(post.publisher)}</span><b>${esc(post.title)}</b></span>
+      </span>`;
+  } else if (trade) {
+    content = `<span class="sh-trade-side">${post.kind === 'purchase' ? 'Bought' : 'Sold'} ${esc(STOCKS[post.ticker]?.name || post.ticker)}</span>
+      <span class="sh-trade-rationale" id="${excerptId}">${esc(post.text || post.title)}</span>`;
+  } else {
+    content = `<span class="sh-title">${esc(post.title)}</span><span class="sh-preview" id="${excerptId}">${esc(post.text)}</span>`;
   }
-};
-
-let homeFeed = 'following';
-const homeSaved = new Set();
-const homeReplies = new Set();
-
-function homeAction(label, action, value, className = 'secondary', symbol = '', pressed) {
-  const toggle = typeof pressed === 'boolean' ? ` aria-pressed="${pressed}"` : '';
-  return `<button type="button" class="${className}" data-action="home-${action}" data-value="${escapeHTML(value)}"${toggle}>${symbol ? icon(symbol) : ''}<span>${escapeHTML(label)}</span></button>`;
-}
-
-function homeIdentity() {
-  return `<div class="agent-identity row">
-    <img class="agent-mark" src="${asset('logo.webp')}" width="40" height="40" alt="">
-    <div><strong>Atlas</strong><span class="muted">Jamie’s AI investing agent</span></div>
-    <img class="profile-dot" src="${asset('jamie.webp')}" width="36" height="36" alt="Jamie Lee">
-  </div>`;
-}
-
-function homeCompose() {
-  return `<form class="home-composer row" data-form="agent">
-    <input aria-label="Ask Atlas or give it a task" name="prompt" maxlength="500" required placeholder="Ask Atlas or give it a task…">
-    <button type="submit" class="primary" aria-label="Send to Atlas">${icon('send')}</button>
-  </form>`;
-}
-
-function homePromptRow(proactive) {
-  const shortcuts = proactive
-    ? [['Portfolio today', 'portfolio', 'chart'], ['Check a claim', 'claim', 'search'], ['Prepare an order', 'order', 'trade']]
-    : [['Portfolio today', 'portfolio', 'chart'], ['Important news', 'news', 'news'], ['Place an order', 'order', 'trade']];
-
-  return `<div class="prompt-row" aria-label="Suggested tasks">${shortcuts.map(([label, prompt, symbol]) =>
-    homeAction(label, 'agent', prompt, 'prompt', symbol)).join('')}</div>`;
-}
-
-function homeReviewOrder(featured) {
-  if (state.order === 'submitted') {
-    return `<section class="home-attention row" aria-label="Sample order confirmation">
-      <span class="badge good">${icon('check')}</span>
-      <div><strong>Order reviewed</strong><span class="muted">01709.HK · Sample confirmation</span></div>
-      ${homeAction('View', 'agent', 'review', 'secondary')}
-    </section>`;
-  }
-  if (featured) {
-    return `<section class="home-brief stack" aria-labelledby="home-update-title">
-      <div class="eyebrow row">${icon('trade')}<span>Ready for your review</span></div>
-      <h1 id="home-update-title">Your limit order is ready.</h1>
-      <blockquote><span>You asked</span>“Draft a buy order for 01709.HK, up to HK$0.65.”</blockquote>
-      <p class="muted">Atlas prepared a sample order for 10,000 shares. Review the terms and decide whether to confirm.</p>
-      ${homeAction('Review order', 'agent', 'review', 'primary', 'trade')}
-    </section>`;
-  }
-  return `<section class="home-attention panel row" aria-label="Draft order ready for review">
-    <span class="badge warn">${icon('trade')}</span>
-    <div><strong>Review your limit order</strong><span class="muted">DL Holdings · 01709.HK</span></div>
-    ${homeAction('Review', 'agent', 'review', 'secondary')}
-  </section>`;
-}
-
-function homeFilingUpdate() {
-  return `<section class="home-brief stack" aria-labelledby="home-update-title">
-    <div class="eyebrow row">${icon('bell')}<span>Your BYD watch · 9:38 AM</span></div>
-    <h1 id="home-update-title">Atlas checked BYD’s latest update.</h1>
-    <blockquote><span>You asked</span>“Tell me when BYD updates its plans for France.”</blockquote>
-    <p class="muted">The sample filing describes a site under evaluation. A signed agreement is still unconfirmed.</p>
-    ${homeAction('Read the filing', 'agent', 'filing', 'primary', 'file')}
-  </section>`;
-}
-
-function homeQuietWatch() {
-  return `<div class="watch-status row">
-    <span class="row">${icon('bell')} BYD filing watch · Active</span>
-    ${homeAction('View watch', 'agent', 'watch', 'text-button')}
-  </div>`;
-}
-
-function homeOnboarding() {
-  const isWatching = state.watch === 'yes';
-  return `<section class="home-brief stack" aria-labelledby="home-welcome-title">
-    <h1 id="home-welcome-title">What should Atlas work on?</h1>
-    <p class="muted">Ask about your holdings, check a claim in the feed, or prepare a trade.</p>
-    ${homeCompose()}
-    ${homePromptRow(true)}
-    <div class="watch-status row">
-      <span class="row">${icon('bell')} ${isWatching ? 'BYD filing watch is active' : 'Try a task that runs after you leave'}</span>
-      ${isWatching
-        ? homeAction('View watch', 'agent', 'watch', 'text-button')
-        : homeAction('Watch BYD filings', 'watch', 'byd', 'text-button')}
+  return `<article class="sh-story">
+    <div class="sh-byline">
+      <button type="button" class="sh-author" onclick="openProfile(${author})" aria-label="${esc(post.who === 'me' ? 'View your profile' : 'View ' + name + ' profile')}">
+        ${avatar(post.who)}<strong>${esc(name)}</strong>
+      </button>
+      <span class="sh-activity">${esc(activity)} <span aria-hidden="true">·</span> ${esc(postTime(post))}</span>
     </div>
-  </section>`;
-}
-
-function homePost(id) {
-  const story = homeStories[id];
-  const repliesOpen = homeReplies.has(id);
-  const saved = homeSaved.has(id);
-  return `<article class="feed-post stack">
-    <div class="post-byline row">
-      <span class="avatar" aria-hidden="true">${story.initials}</span>
-      <strong>${story.author}</strong><span class="muted">${story.time}</span>
+    <h2 class="sh-headline"><button type="button" class="sh-open" aria-label="${esc('Open ' + post.title)}" aria-describedby="${excerptId}" onclick="openPost(${id})">${content}</button></h2>
+    ${feedStockQuote(post)}
+    ${feedThreadPreview(post)}
+    <div class="sh-actions">
+      <button type="button" onclick="openPost(${id}, 'discussion')" aria-label="${esc('Open discussion on ' + post.title)}">
+        ${ic('comment')}${count ? count + (count === 1 ? ' comment' : ' comments') : 'Comment'}
+      </button>
+      <button type="button" class="sh-ask" onclick="askPost(${id})" ${agentAskAttributes('about ' + post.title)}>${ic('arti')}${agentAskText()}</button>
+      ${postSaveButton(post,'sh-save',true)}
     </div>
-    <h3>${story.title}</h3>
-    <button type="button" class="source-preview row" data-action="home-source" data-value="${id}">
-      <img src="${asset(story.image)}" width="44" height="52" alt="">
-      <span><strong>${story.source}</strong><small class="muted">${story.detail}</small></span>
-      ${icon('chevron')}
-    </button>
-    <div class="post-actions row">
-      ${homeAction(story.replies, 'replies', id, 'text-button', 'comment', repliesOpen)}
-      ${homeAction('Ask Atlas', 'post', id, 'text-button', 'agent')}
-      ${homeAction(saved ? 'Saved' : 'Save', 'save', id, 'text-button', 'save', saved)}
-    </div>
-    ${repliesOpen ? `<p class="notice muted">${story.comment}</p>` : ''}
   </article>`;
 }
 
-function homeCommunity() {
-  const following = homeFeed === 'following';
-  return `<section class="feed stack" aria-label="Community feed">
-    <div class="feed-tabs row" aria-label="Choose a feed">
-      ${homeAction('Following', 'feed', 'following', '', '', following)}
-      ${homeAction('Discover', 'feed', 'discover', '', '', !following)}
-    </div>
-    ${following ? homePost('byd') : homePost('waymo') + homePost('byd')}
+function homeTradeAttention() {
+  const ready = tradePlans().filter(plan => plan.status === 'ready');
+  const plan = ready.sort((a, b) => Date.parse(b.matched.at) - Date.parse(a.matched.at))[0];
+  if (!plan) return '';
+  const stock = STOCKS[plan.symbol];
+  const ticker = plan.symbol.replace(/^0+(?=\d)/, '');
+  const quantity = plan.qty.toLocaleString('en-HK') + (plan.qty === 1 ? ' share' : ' shares');
+  const title = 'Review your ' + ticker + ' limit order';
+  const summary = plan.side + ' ' + quantity + ' of ' + stock.name;
+  return `<section class="sh-plan" aria-label="Demo plan ready for review">
+    <button type="button" class="sh-plan-review" data-plan="${esc(plan.id)}" onclick="tradeReviewPlan(this.dataset.plan, this)" aria-label="${esc(title + ', ' + summary)}">
+      <span class="sh-plan-copy">
+        <strong>${esc(title)}</strong>
+        <span class="sh-plan-detail"><span class="sh-plan-status">Ready</span> · ${esc(plan.side + ' ' + quantity)}<span class="sh-plan-issuer"> of ${esc(stock.name)}</span></span>
+      </span>
+      <span class="sh-plan-arrow" aria-hidden="true">${ic('back')}</span>
+    </button>
   </section>`;
 }
 
-function renderHome() {
-  if (state.version === 'original') return renderOriginalHome();
-  const visit = Number(state.visit);
-  if (state.version === 'A') {
-    return `<div class="home-screen stack">
-      <section class="agent-hero stack" aria-label="Ask your agent">
-        ${homeIdentity()}
-        ${homeCompose()}
-        ${homePromptRow(false)}
-      </section>
-      ${homeReviewOrder(false)}
-      ${homeCommunity()}
-    </div>`;
+function homeNewsPreview() {
+  const holding = marketNewsItems('portfolio')[0];
+  const watched = holding ? null : marketNewsItems('watchlist')[0];
+  const item = holding || watched || marketNewsItems('all')[0];
+  if (!item) {
+    return `<section class="sh-news" aria-label="Market news">
+      <button type="button" class="sh-news-all" onclick="openMarketNews('all')">Browse market news <span aria-hidden="true">→</span></button>
+    </section>`;
   }
-  return `<div class="home-screen proactive stack">
-    ${homeIdentity()}
-    ${visit === 1 ? homeOnboarding() : ''}
-    ${visit === 3 ? (state.update === 'order' ? homeReviewOrder(true) : homeFilingUpdate()) : ''}
-    ${homeCommunity()}
-    ${visit === 2 && state.watch === 'yes' ? homeQuietWatch() : ''}
-  </div>`;
+  const stock = STOCKS[item.ticker].name;
+  const relation = holding ? 'In your portfolio · ' + stock : watched ? 'On your watchlist · ' + stock : 'Market news';
+  const read = esc('openPost(' + JSON.stringify(item.id) + ')');
+  return `<section class="sh-news" aria-label="Market news">
+    <button type="button" class="sh-news-story" onclick="${read}">
+      <span class="sh-news-meta"><span>${esc(relation)}</span><span class="sh-news-source">${esc(item.publisher)}</span></span>
+      <strong>${esc(item.title)}</strong>
+    </button>
+    <button type="button" class="sh-news-all" aria-label="All news" onclick="openMarketNews('all')">All news <span aria-hidden="true">→</span></button>
+  </section>`;
 }
 
-function handleHome(action, value) {
-  if (action === 'home-agent') {
-    const context = { order: 'order', review: 'order', claim: 'byd', filing: 'byd', watch: 'byd' };
-    openAgent(homePrompts[value] || '', context[value] || '');
-    return;
-  }
-  if (action === 'home-post' || action === 'home-source') {
-    const story = homeStories[value];
-    if (!story) return;
-    const prompt = action === 'home-post'
-      ? `What’s confirmed in this story? ${story.title}`
-      : `Show me the source behind this story. ${story.title}`;
-    openAgent(prompt, value);
-    return;
-  }
-  if (action === 'home-watch') {
-    if (state.watch !== 'yes') toggleWatch();
-    renderApp();
-    return;
-  }
-  if (action === 'home-feed') {
-    homeFeed = value === 'discover' ? 'discover' : 'following';
+function simpleHome(tab, group) {
+  const isDiscover = tab === 'Discover';
+  const switcher = ['Following', 'Discover'].map(label => {
+    const selected = label === (isDiscover ? 'Discover' : 'Following');
+    return `<button type="button" class="sh-tab" ${selected ? 'aria-current="page"' : ''} onclick="setTab('${label}')">${label}</button>`;
+  }).join('');
+  const top = `<h1 class="sh-reader-heading">Home</h1>${agentBrief()}${homeNewsPreview()}<div class="sh-bar">
+    <nav class="sh-tabs" aria-label="Home feeds">${switcher}</nav>
+    <button type="button" class="sh-compose" onclick="go('compose')">${ic('pen')}Post</button>
+  </div>`;
+  let body;
+  if (isDiscover) {
+    const publicPosts = news().filter(post => post.audience !== 'followers' && post.tradeOrigin !== 'demo-order');
+    body = discoverFeed(publicPosts, group) + `<button type="button" class="sh-leader" onclick="go('journal')">Weekly leaderboard</button>`;
   } else {
-    const collection = { 'home-replies': homeReplies, 'home-save': homeSaved }[action];
-    if (!collection || !homeStories[value]) return;
-    if (collection.has(value)) collection.delete(value);
-    else collection.add(value);
+    const tradesOnly = followingFilter === 'trades';
+    const controls = `<div class="sh-filters" role="group" aria-label="Filter posts from people you follow">
+      <button type="button" aria-pressed="${!tradesOnly}" onclick="setFollowingFilter('all')">All posts</button>
+      <button type="button" aria-pressed="${tradesOnly}" onclick="setFollowingFilter('trades')">Shared trades</button>
+    </div>`;
+    const posts = news().filter(post => {
+      if (tradesOnly && !isSharedTrade(post)) return false;
+      return S.following.includes(post.who) || (post.who === 'me' && (S.following.length || S.posts.some(own => own.id === post.id)));
+    });
+    if (tradesOnly && !posts.length) {
+      body = controls + `<section class="sh-empty"><h2>No shared trades yet</h2>
+        <p>Trades appear here when you or someone you follow chooses to share one.</p>
+        <button type="button" class="sh-discover" onclick="setFollowingFilter('all')">See all posts</button>
+      </section>`;
+    } else {
+      const empty = !posts.length ? `<section class="sh-empty">
+        <h2>${S.following.length ? 'No recent posts' : 'Who do you want to follow?'}</h2>
+        <p>Find an investor in Discover and follow them to see their posts here.</p>
+        <button type="button" class="sh-discover" onclick="setTab('Discover')">Explore Discover</button>
+      </section>` : '';
+      body = controls + empty + posts.map(followingStory).join('');
+    }
   }
-  renderApp();
-  const focusedControl = Array.from(document.querySelectorAll('[data-action]')).find(button =>
-    button.dataset.action === action && button.dataset.value === value);
-  focusedControl?.focus({ preventScroll: true });
+  return '<section class="simple-home" aria-label="' + (isDiscover ? 'Discover' : 'Following') + ' feed">' + top + body + '</section>';
 }

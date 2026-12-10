@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>TradingView chart loader</title></head>
+<body>
+<div class="tradingview-widget-container" style="width:100%;height:100%">
+  <div class="tradingview-widget-container__widget" style="width:100%;height:100%"></div>
+</div>
+<script>
+(() => {
+  // This page runs in an opaque sandbox, with no brokerage page or storage access.
+  if (parent === window) return;
+  const symbol = location.hash.slice(1);
+  if (!['NASDAQ:GOOGL','NASDAQ:AAPL'].includes(symbol)) return;
+  const holder = document.querySelector('.tradingview-widget-container');
+  const report = (type, url) => parent.postMessage({type, url}, '*');
+  const observer = new MutationObserver(() => {
+    const candidate = [...document.querySelectorAll('iframe')].find(frame => frame.src.startsWith('https://'));
+    if (!candidate) return;
+    observer.disconnect();
+    report('dls-tv-frame', candidate.src);
+  });
+  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+  const loader = document.createElement('script');
+  loader.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  loader.async = true;
+  loader.textContent = JSON.stringify({symbol,autosize:true,interval:'D',timezone:'Asia/Hong_Kong',theme:'dark',style:'1',locale:'en',allow_symbol_change:false,calendar:false,support_host:'https://www.tradingview.com'});
+  loader.onerror = () => report('dls-tv-failed');
+  holder.append(loader);
+})();
+</script></body></html>

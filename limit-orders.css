@@ -1,0 +1,10 @@
+.lo-working h3{display:flex;gap:8px;align-items:center}
+.lo-working h3 span{color:var(--muted);font-size:.8rem;font-weight:500}
+.lo-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}
+.lo-row:last-child{padding-bottom:0}
+.lo-row strong,.lo-row small{display:block}
+.lo-row strong{font-size:.92rem}
+.lo-row small{margin-top:3px;color:var(--muted);font-size:.76rem}
+.lo-actions{display:flex;gap:3px;flex-wrap:wrap}
+.lo-actions button{min-height:42px;border:0;background:transparent;color:var(--gold);font-size:.82rem;font-weight:600;padding:5px 9px}
+.lo-actions button:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:8px}

@@ -1,0 +1,88 @@
+.qc-community { margin: 15px 0 25px; color: var(--ink); }
+.qc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.qc-header h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.2;
+  font-weight: 620;
+  letter-spacing: -.04em;
+}
+.mk .qc-compose, .qc-count { display: inline-flex; align-items: center; gap: 7px; }
+.mk .qc-compose {
+  min-height: 44px;
+  padding: 2px 5px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 580;
+}
+.qc-compose .icon, .qc-count .icon { width: 16px; height: 16px; flex: none; }
+.qc-thread { padding: 15px 0 10px; border-bottom: 1px solid var(--line); }
+.qc-byline .author { min-height: 44px; padding: 0; }
+.qc-byline .author strong { color: var(--ink); font-size: 14px; font-weight: 600; }
+.qc-byline .author small { font-size: 12px; color: var(--muted); }
+.mk .qc-title { margin: 4px 0; }
+.mk .qc-title button {
+  display: block;
+  text-align: start;
+  padding: 5px 0;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.26;
+  font-weight: 610;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.qc-text, .qc-reply {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.qc-text { color: var(--ink); margin: 1px 0 10px; font-size: 15px; line-height: 1.5; }
+.mk .qc-discuss {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  min-height: 44px;
+  padding: 0;
+  width: 100%;
+}
+.qc-reply {
+  max-width: 100%;
+  padding: 0 0 0 10px;
+  margin: 2px 0 3px;
+  border-left: 2px solid var(--gold-dim);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.47;
+}
+.qc-reply strong { color: var(--ink); font-weight: 590; }
+.qc-count { min-height: 34px; padding-block: 4px; color: var(--muted); font-size: 13px; }
+.qc-title button:hover, .qc-discuss:hover .qc-count { color: var(--gold); }
+.qc-empty { padding: 18px 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 480px) {
+  .qc-community { margin-top: 9px; }
+  .qc-thread { padding-top: 10px; }
+}
+.qc-header-actions { display: flex; align-items: center; column-gap: 10px; flex-wrap: wrap; }
+.mk .qc-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.qc-ask .icon { width: 16px; height: 16px; color: var(--gold); }

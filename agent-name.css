@@ -1,0 +1,74 @@
+.an-dialog {
+  width: min(400px, calc(100vw - 30px));
+  max-height: min(90dvh, 590px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: 0 18px 70px #0007;
+}
+.an-dialog::backdrop { background: #090709a6; }
+.an-dialog form { margin: 0; padding: 20px; }
+.an-head, .an-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.an-head h2 { margin: 0; font-size: 24px; letter-spacing: -.045em; line-height: 1.2; }
+.an-close, .an-actions button, .nfarti-drawer .an-opener { min-width: 44px; min-height: 44px; }
+.an-close { padding: 0; border-radius: 9px; color: var(--muted); font-size: 22px; }
+.an-scope, .an-hint, .an-preview { color: var(--muted); font-size: 14px; }
+.an-scope { margin: 1px 0 20px; }
+.an-dialog label { display: block; font-weight: 600; margin: 0 0 6px; font-size: 14px; }
+.an-dialog input {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 9px 11px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--bg);
+  font: inherit;
+}
+.an-hint { margin: 5px 0 13px; font-size: 12px; }
+.an-preview { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin: 0; }
+.an-preview strong { color: var(--ink); overflow-wrap: anywhere; }
+.an-error { font-size: 13px; color: var(--down); margin: 8px 0 0; }
+.an-error:empty { display: none; }
+.an-actions { margin: 15px 0 0; }
+.an-actions button { padding: 7px 11px; border-radius: 9px; font-weight: 580; font-size: 14px; }
+.an-reset { color: var(--muted); margin-left: -9px; }
+.an-save { background: var(--gold); color: var(--accent-ink); }
+.nfarti-drawer .an-opener { padding: 3px 7px; color: var(--gold); font-size: 12px; line-height: 1.2; }
+.an-account .wico svg { width: 18px; height: 18px; }
+.an-account small, .ab-id .ab-name, .nfarti-title { overflow-wrap: anywhere; }
+#rail .navitem .agent-nav-icon,
+#mobile .navitem .agent-nav-icon,
+.agent-chat-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.ab-orb, .ab-home .ab-orb {
+  background: transparent;
+  border-color: transparent;
+}
+.agent-mark { display: block; object-fit: contain; }
+.ab-orb .agent-mark, .agent-nav-icon .agent-mark, .agent-chat-mark .agent-mark { width: 100%; height: 100%; }
+.navitem .agent-nav-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-agent-name-label="ask"] { overflow-wrap: anywhere; }
+.agent-market-ask, .agent-chat-identity { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.wico .agent-mark, .agent-market-ask .agent-mark {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+.nfarti-tag, .nf-agent-account { display: flex; align-items: center; gap: 6px; }
+.nfarti-tag .agent-mark, .nf-agent-account .agent-mark { width: 14px; height: 14px; }

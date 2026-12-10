@@ -1,0 +1,68 @@
+.od-panel, .od-note {
+  margin: 14px 0;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: left;
+}
+.od-panel > summary, .od-note > summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+.od-note summary small { margin-left: 7px; color: var(--muted); font-weight: 400; }
+.od-note label { display: block; margin: 2px 0 7px; font-size: 13px; }
+.od-note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.od-note p { margin: 6px 0 12px; color: var(--muted); font-size: 12px; }
+.od-timeline { margin: 0; padding: 0 0 2px; list-style: none; }
+.od-timeline li {
+  position: relative;
+  padding: 2px 0 17px 16px;
+  border-left: 1px solid var(--line);
+  margin-left: 4px;
+  overflow-wrap: anywhere;
+}
+.od-timeline li:last-child { border-color: transparent; }
+.od-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.od-panel .od-timeline h3 { margin: 0; font-size: 14px; }
+.od-timeline time { display: block; margin: 4px 0; color: var(--muted); font-size: 12px; }
+.od-timeline p, .od-timeline blockquote { margin: 5px 0 0; font-size: 14px; line-height: 1.45; }
+.od-timeline blockquote, .od-user-note { white-space: pre-wrap; }
+.od-timeline blockquote { padding-left: 9px; border-left: 2px solid var(--line); }
+.od-panel .od-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

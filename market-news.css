@@ -1,0 +1,66 @@
+.mn-hub, .mn-quote-news { min-width: 0; margin-bottom: 24px; }
+.mn-quote-news { margin-top: 13px; }
+.mn-quote-news h2 { margin: 0; font-weight: 610; font-size: clamp(20px, 2.1vw, 25px); }
+.mn-context, .mn-publisher, .mn-quote small { color: var(--muted); }
+.mn-context { margin-top: 4px; font-size: 13px; }
+.mn-filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 3px; }
+.mk .mn-filters button {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.mn-filters button[aria-pressed="true"] { color: var(--gold); }
+.mn-filters button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px 0;
+  background: var(--gold-wash);
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
+}
+.mn-article, .mn-empty { border-top: 1px solid var(--line); padding: 15px 0 9px; }
+.mn-quote-news .mn-context { margin-bottom: 12px; }
+.mk .mn-reader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(14px, 3vw, 25px);
+  width: 100%;
+  padding: 0;
+  text-align: start;
+}
+.mn-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mn-publisher, .mn-headline, .mn-summary { display: block; }
+.mn-publisher { font-size: 12px; font-weight: 560; }
+.mn-headline { margin: 4px 0 6px; font-size: clamp(18px, 2.3vw, 24px); letter-spacing: -.035em; line-height: 1.24; font-weight: 610; }
+.mn-summary { color: #d2c9c3; font-size: 15px; line-height: 1.5; }
+.mn-cover {
+  width: clamp(65px, 10vw, 90px);
+  aspect-ratio: 331/430;
+  border-radius: 7px;
+  overflow: hidden;
+  flex: none;
+  background: var(--panel);
+}
+.mn-cover .d-art { width: 100%; height: 100%; }
+.mk .mn-quote, .mk .mn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 1px 0;
+  color: var(--gold);
+  font-size: 14px;
+}
+.mn-quote small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.mn-reader:hover .mn-headline, .mn-reader:focus-visible .mn-headline { color: var(--gold); }
+.mn-empty { color: var(--muted); font-size: 15px; }
+@media (max-width: 400px) {
+  .mk .mn-reader { gap: 10px; }
+  .mn-cover { width: 58px; }
+  .mn-summary { font-size: 14px; }
+}
