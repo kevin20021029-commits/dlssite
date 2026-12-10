@@ -9,6 +9,10 @@
       "destination": "/sean.html"
     },
     {
+      "source": "/sean/",
+      "destination": "/sean.html"
+    },
+    {
       "source": "/guest",
       "destination": "/guest.html"
     },
