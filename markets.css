@@ -1,0 +1,106 @@
+.mk-page {
+  --mk-bg: #1c1e20; --mk-border: #37373a; --mk-copy: #f1f0eb; --mk-muted: #b4b2ac;
+  --mk-gold: #e9c787; --mk-grow: #83cdad; --mk-fall: #f39a91;
+  color: var(--mk-copy); width: min(100%, 1000px); margin: 0 auto; padding: 0 0 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.mk-page * { box-sizing: border-box; }
+.mk-page h1,.mk-page h2,.mk-page h3,.mk-page p { margin: 0; }
+.mk-page button { appearance: none; font-family: inherit; cursor: pointer; }
+.mk-page button:focus-visible { outline: 2px solid #f1c783; outline-offset: 3px; z-index: 3; }
+.mk-page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+.mk-page-head h1 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 580; line-height: 1.06; letter-spacing: -.055em; }
+.mk-page-head > span,.mk-list-head > span { color: var(--mk-muted); font-size: .82rem; }
+.mk-tabs { display: flex; width: fit-content; max-width: 100%; gap: 4px; padding: 4px; background: #1c1e20; border: 1px solid var(--mk-border); border-radius: 100px; margin-bottom: 17px; }
+.mk-tabs button { background: transparent; border: 0; color: var(--mk-muted); padding: .55rem 1rem; font-weight: 560; font-size: .93rem; line-height: 1.25; border-radius: 100px; }
+.mk-tabs button[aria-pressed=true] { background: #3b352b; color: #f8dca2; }
+.mk-map-card,.mk-list-card { border: 1px solid var(--mk-border); border-radius: 18px; overflow: hidden; }
+.mk-map-card { position: relative; isolation: isolate; background: radial-gradient(ellipse at 72% 62%, #49403b -42%, #22272a 49%, #171a1c); }
+.mk-map-heading { padding: 22px 22px 3px; }
+.mk-kicker { font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 650; color: #cdc6b7; display: inline-flex; align-items: center; gap: 8px; }
+.mk-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--mk-gold); }
+.mk-map-heading h2 { font-family: ui-serif, Georgia, Cambria, serif; font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1.1; font-weight: 480; letter-spacing: -.045em; margin-top: 6px; }
+.mk-cartography { position: relative; width: calc(100% - 28px); margin: 0 auto; aspect-ratio: 600 / 265; isolation: isolate; }
+.mk-cartography::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(#e5d2ac0b 1px,transparent 1px),linear-gradient(90deg,#e5d2ac0b 1px, transparent 1px); background-size: 10% 22%; mask-image: radial-gradient(ellipse,#000 36%,transparent 75%); }
+.mk-cartography > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: .86; }
+.mk-pin { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; background: transparent; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; }
+.mk-pin:focus-visible { outline-offset: -5px !important; }
+.mk-node { display: block; width: 8px; height: 8px; border-radius: 50%; background: #edd8aa; box-shadow: 0 0 0 4px #1d201cca; }
+.mk-pin[aria-pressed=true] .mk-node { background: #ffdf98; box-shadow: 0 0 0 5px #e4be6966, 0 0 0 11px #e4be691c, 0 0 20px #e4be6966; }
+.mk-pin-label { position: absolute; top: calc(50% + 10px); left: 50%; transform: translateX(-50%); background: #191c1ff2; border-radius: 4px; color: #ece8de; padding: 2px 5px; line-height: 1.4; font-weight: 560; font-size: .8rem; white-space: nowrap; }
+.mk-pin-uk .mk-pin-label { top: auto; bottom: calc(50% + 7px); }
+.mk-pin[aria-pressed=true] .mk-pin-label { color: var(--mk-gold); }
+.mk-index-info { border-top: 1px solid #53524b; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; background: #16191cab; }
+.mk-index-info h3 { font-size: 1.08rem; margin: 5px 0; font-weight: 580; }
+.mk-index-level { font-size: clamp(1.5rem,4vw,2rem); letter-spacing: -.035em; line-height: 1.2; font-weight: 530; }
+.mk-change { font-size: .88rem; display: inline-block; margin-left: 7px; font-weight: 550; }
+.mk-up { color: var(--mk-grow); }
+.mk-down { color: var(--mk-fall); }
+.mk-index-spark { width: 25%; max-width: 118px; }
+.mk-index-spark small { display: block; text-align: right; font-size: .74rem; color: var(--mk-muted); margin-top: 6px; }
+.mk-chart { display: block; width: 100%; height: 25px; overflow: visible; }
+.mk-index-spark .mk-chart { height: 32px; }
+.mk-list-card { background: var(--mk-bg); margin-top: 15px; }
+.mk-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 21px 19px 13px; }
+.mk-list-head h2 { font-size: 1.19rem; line-height: 1.25; letter-spacing: -.035em; font-weight: 620; }
+.mk-quote-row { border-top: 1px solid #373839; display: flex; gap: 9px; align-items: center; margin: 0 18px; }
+.mk-stock { flex: 1; min-width: 0; border: 0; background: transparent; text-align: left; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; color: var(--mk-copy); padding: 14px 0; border-radius: 3px; }
+.mk-stock:hover .mk-stock-name b { color: var(--mk-gold); }
+.mk-stock-name,.mk-stock-numbers { display: grid; gap: 3px; }
+.mk-stock-name { flex: 1; }
+.mk-stock-name b,.mk-stock-numbers b { font-size: 1rem; font-weight: 600; }
+.mk-stock-name small,.mk-stock-numbers small { font-size: .82rem; }
+.mk-stock-name small { color: var(--mk-muted); }
+.mk-stock-spark { flex: 0 1 58px; min-width: 26px; opacity: .9; }
+.mk-stock-spark .mk-chart { height: 15px; }
+.mk-stock-numbers { text-align: right; width: 63px; }
+.mk-bookmark { border: 1px solid #5c5548; border-radius: 7px; padding: 8px 9px; background: transparent; color: var(--mk-gold); font-size: .83rem; }
+.mk-note,.mk-empty { color: var(--mk-muted); font-size: .86rem; line-height: 1.5; }
+.mk-page .mk-note,.mk-page .mk-empty { border-top: 1px solid var(--mk-border); padding: 13px 18px 16px; }
+.mk-heat { display: grid; grid-template-columns: 1.25fr 1fr .7fr; grid-template-rows: 1.1fr 1fr .7fr; grid-template-areas: "tech finance consumer" "tech finance consumer" "property utilities energy"; gap: 3px; margin: 0 16px 14px; aspect-ratio: 1.95; }
+.mk-heat-cell { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; text-align: left; padding: 8px; box-shadow: inset 0 0 0 1px #ffffff26; border: 0; color: #fff; border-radius: 4px; min-width: 0; }
+.mk-heat-cell b { font-size: clamp(.81rem,2.4vw,1rem); }
+.mk-heat-cell span { font-size: .8rem; }
+.mk-heat-cell[aria-pressed=true] { box-shadow: inset 0 0 0 2px #f1ce87; }
+.mk-cell-0 { grid-area:tech; background:#285e50; } .mk-cell-1 { grid-area:finance; background:#33584b; } .mk-cell-2 { grid-area:consumer; background:#704940; } .mk-cell-3 { grid-area:property; background:#634b47; } .mk-cell-4 { grid-area:utilities; background:#42574c; } .mk-cell-5 { grid-area:energy; background:#3e5747; }
+@media(min-width: 820px) {
+ .mk-pulse-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr); gap:16px; align-items:start; }
+ .mk-pulse-layout > .mk-list-card { margin:0; }
+}
+@media(max-width: 360px) {
+ .mk-index-info { padding: 15px; gap:8px; } .mk-stock-spark { flex-basis:32px; } .mk-stock { gap:7px; }
+ .mk-tabs button { padding:.55rem .75rem; } .mk-heat { aspect-ratio:1.3; }
+}
+/* Global Pulse appears in the Discover feed when the brokerage is a removable-pages integration. */
+.mk-page.mk-discover-pulse { margin: 16px 0 0; padding: 0; width: 100%; scroll-margin-top: 88px; }
+.mk-discover-pulse .mk-map-card { display: grid; grid-template-columns: minmax(210px, .85fr) minmax(0, 1.6fr); grid-template-areas: "heading map" "details map"; align-items: center; }
+.mk-discover-pulse .mk-map-heading { grid-area: heading; padding: 15px 20px 0; }
+.mk-discover-pulse .mk-map-heading h2 { font-size: 1.72rem; margin-top: 4px; }
+.mk-discover-pulse .mk-cartography { grid-area: map; margin: 6px auto; max-width: 430px; width: calc(100% - 12px); }
+.mk-discover-pulse .mk-index-info { grid-area: details; padding: 10px 20px 16px; background: transparent; border: 0; }
+.mk-discover-pulse .mk-index-info h3 { font-size: .96rem; margin: 3px 0; }
+.mk-discover-pulse .mk-index-level { font-size: 1.25rem; }
+.mk-discover-pulse .mk-index-spark { display:none; }
+.mk-discover-pulse .mk-kicker { font-size: .74rem; }
+@media (max-width:660px) {
+ .mk-discover-pulse .mk-map-card { grid-template-areas:"heading map" "details details"; grid-template-columns: minmax(95px, .57fr) minmax(0, 1.2fr); }
+ .mk-discover-pulse .mk-map-heading { padding: 9px 2px 9px 13px; }
+ .mk-discover-pulse .mk-map-heading h2 { font-size:1.44rem; }
+ .mk-discover-pulse .mk-map-heading .mk-kicker { font-size: .70rem; letter-spacing:.045em; gap:4px; }
+ .mk-discover-pulse .mk-map-heading .mk-kicker i { display:none; }
+ .mk-discover-pulse .mk-index-info { padding: 9px 13px; background:#11141688; border-top:1px solid var(--mk-border); }
+ .mk-discover-pulse .mk-index-info > div:first-child { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:9px; }
+ .mk-discover-pulse .mk-index-info h3 { flex:1 0 auto; }
+ .mk-discover-pulse .mk-index-info .mk-kicker { display:none; }
+ .mk-discover-pulse .mk-change { margin:0; font-size:.79rem; }
+ .mk-discover-pulse .mk-index-level { font-size:1rem; }
+ .mk-discover-pulse .mk-cartography { margin:12px auto; }
+ .mk-discover-pulse .mk-pin-label { font-size: .73rem; }
+ .mk-discover-pulse .mk-pin { width:36px; height:36px; }
+}
+@media (max-width:420px) {
+ .mk-discover-pulse .mk-map-card { display: block; }
+ .mk-discover-pulse .mk-map-heading { display:flex; align-items:baseline; justify-content:space-between; flex-direction:row-reverse; gap:5px; padding:12px 14px 0; }
+ .mk-discover-pulse .mk-map-heading h2 { margin:0; }
+ .mk-discover-pulse .mk-cartography { width:calc(100% - 24px); max-width:280px; margin:4px auto -2px; }
+}

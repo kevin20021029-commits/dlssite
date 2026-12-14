@@ -1,0 +1,339 @@
+/* The v1.5 research tab owns its transcript and composer. */
+.arti-chat {
+  --arti-page-pad: clamp(18px, 4.5vw, 52px);
+  --arti-max: 700px;
+  --arti-brand: #eac98c;
+  --arti-line: #37373c;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100dvh - 53px);
+}
+
+.arti-chat.has-thread {
+  height: calc(100dvh - 53px);
+  min-height: 0;
+}
+
+.arti-chat .arti-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  margin: 0 var(--arti-page-pad);
+  border-bottom: 1px solid var(--arti-line);
+}
+
+.arti-chat .arti-id,
+.arti-chat .arti-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.arti-chat .arti-wordmark {
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -.045em;
+  font-weight: 700;
+}
+
+.arti-chat .arti-logo {
+  width: auto;
+  max-width: 86px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.arti-chat .arti-product {
+  padding-left: 11px;
+  border-left: 1px solid #514b42;
+  color: #beb8ae;
+  font-size: .8125rem;
+}
+
+.arti-chat .arti-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 3px 6px;
+  color: var(--arti-brand);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.arti-chat .arti-welcome,
+.arti-chat .arti-thread,
+.arti-chat .arti-followups,
+.arti-chat .arti-foot {
+  box-sizing: border-box;
+  width: min(var(--arti-max), calc(100% - 2 * var(--arti-page-pad)));
+  margin-inline: auto;
+}
+
+.arti-chat .arti-welcome {
+  padding-block: clamp(44px, 15vh, 148px) 32px;
+}
+
+.arti-chat .arti-welcome h1 {
+  max-width: 16ch;
+  margin: 0 0 clamp(20px, 3.5vw, 34px);
+  font: normal clamp(2.2rem, 5.2vw, 4.4rem)/1.02 var(--serif);
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+
+.arti-chat .arti-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: end;
+  gap: 8px;
+  padding: 8px;
+  margin: 0;
+  border: 1px solid #746349;
+  border-radius: 17px;
+  background: #222225;
+}
+
+.arti-chat .arti-composer:focus-within {
+  border-color: var(--arti-brand);
+  box-shadow: 0 0 0 2px #debd7c24;
+}
+
+.arti-chat .arti-composer textarea {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  max-height: 120px;
+  border: 0;
+  padding: 10px 4px 8px 8px;
+  background: transparent;
+  color: var(--paper);
+  font: 1rem/1.45 var(--sans);
+  resize: none;
+}
+
+.arti-chat .arti-composer textarea:focus-visible {
+  outline: none;
+}
+
+.arti-chat .arti-composer textarea::placeholder {
+  color: #b7b4b0;
+}
+
+.arti-chat .arti-send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--arti-brand);
+  color: #262016;
+}
+
+.arti-chat .arti-send:disabled {
+  opacity: .57;
+}
+
+.arti-chat .arti-starters {
+  display: grid;
+  margin-top: 16px;
+}
+
+.arti-chat .arti-starter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 3px;
+  border-bottom: 1px solid var(--arti-line);
+  text-align: left;
+  color: #dcd9d1;
+  font-size: .94rem;
+  line-height: 1.4;
+}
+
+.arti-chat .arti-starter:hover,
+.arti-chat .arti-followups button:hover {
+  color: var(--arti-brand);
+}
+
+.arti-chat .arti-starter svg {
+  width: 16px;
+  height: 16px;
+  color: #c3ab80;
+}
+
+.arti-chat .arti-starter svg:last-child {
+  margin-left: auto;
+}
+
+.arti-chat .arti-demo {
+  display: block;
+  margin-top: 12px;
+  color: #a6a29f;
+  font-size: .75rem;
+}
+
+.arti-chat .arti-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-color: #555358 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.arti-chat .arti-thread {
+  padding-top: 24px;
+}
+
+.arti-chat .arti-turn {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.arti-chat .arti-turn:focus {
+  outline: none;
+}
+
+.arti-chat .arti-question {
+  justify-self: end;
+  max-width: 87%;
+  padding: 10px 15px;
+  border-radius: 16px 16px 4px 16px;
+  background: #343137;
+  color: #f7f3eb;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.arti-chat .arti-answer {
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+
+.arti-chat .arti-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--arti-brand);
+  font-size: .88rem;
+}
+
+.arti-chat .arti-answer p {
+  margin: 7px 0 12px;
+  color: #e5e1db;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.arti-chat .arti-source,
+.arti-chat .arti-followups button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-align: left;
+  line-height: 1.35;
+  font-size: .875rem;
+}
+
+.arti-chat .arti-source {
+  padding: 5px 0;
+  color: var(--arti-brand);
+  text-decoration: underline;
+  text-decoration-color: #87724e;
+  text-underline-offset: 3px;
+}
+
+.arti-chat .arti-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 16px;
+}
+
+.arti-chat .arti-followups button {
+  padding: 6px 12px;
+  border: 1px solid #464449;
+  border-radius: 12px;
+  color: #d8d4cc;
+}
+
+.arti-chat .arti-foot {
+  flex: none;
+  padding-block: 9px 16px;
+  background: var(--ink);
+}
+
+.arti-chat .arti-foot .arti-demo {
+  margin-top: 5px;
+  text-align: center;
+}
+
+.arti-chat .arti-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .appframe:has(.phonemenu.businessnav) .hostmain:has(> .arti-chat) {
+    min-height: 0;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .arti-chat {
+    --arti-page-pad: clamp(14px, 4.3vw, 22px);
+    min-height: calc(100dvh - 136px - env(safe-area-inset-bottom));
+  }
+
+  .arti-chat.has-thread {
+    height: calc(100dvh - 136px - env(safe-area-inset-bottom));
+    min-height: 0;
+  }
+
+  .arti-chat .arti-head {
+    min-height: 54px;
+  }
+
+  .arti-chat .arti-welcome {
+    padding-top: clamp(28px, 7vh, 64px);
+  }
+
+  .arti-chat .arti-thread {
+    padding-top: 16px;
+  }
+
+  .arti-chat .arti-foot {
+    padding-block: 6px;
+  }
+}
+
+@media (max-height: 520px) {
+  .arti-chat .arti-welcome {
+    padding-top: 16px;
+  }
+
+  .arti-chat .arti-head {
+    min-height: 44px;
+  }
+
+  .arti-chat .arti-foot {
+    padding-block: 3px;
+  }
+}
+
+.arti-chat .arti-turn:focus { outline: none; }
