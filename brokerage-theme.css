@@ -36,11 +36,25 @@ body[data-version] :is(.side,.sidetail,#guide,.guidechoice) { border-color: var(
 body[data-version] .sidetail strong { color: var(--b-text); }
 body[data-version] :is(.contextline i) { background: var(--b-accent); }
 body[data-version] .profile-entry .pic { color: var(--b-accent); background: var(--broker-selected); border-color: #574e68; }
-body[data-version] .limited-brand-row .plus-post { color: var(--b-accent); }
 body[data-version] :is(#guide,.guidechoice) { background: var(--b-panel); }
 body[data-version] .guidewrap h2 { font: 670 1.45rem/1.25 var(--b-font); letter-spacing: -.025em; }
 body[data-version] #toast { background: #e4dfec; color: #211e2a; }
-/* NeuralFin social and market surfaces share the brokerage type and color tokens. */
+/* Shared community controls sit on the brokerage background. The artwork uses home.css. */
+body[data-version]:has(.hostmain .nf-view) {
+  --b-text: #f6f6f6;
+  --b-mute: #ababaf;
+  --b-stroke: #36363a;
+  --b-accent: #f5f5f5;
+  --b-panel: #222225;
+  --broker-selected: #303033;
+  --broker-nav: #1c1c20;
+}
+body[data-version] .appframe:has(.hostmain .nf-view) .profile-entry .pic {
+  color: #f4f4f4;
+  background: #2d2d31;
+  border-color: #505054;
+}
+body[data-version] .appframe:has(.hostmain .nf-view) .unit-tab[aria-current="page"] .unit-brand { color: #c9c9cc; }
 body[data-version] .nf-view {
   --nf-fg: var(--b-text);
   --nf-muted: var(--b-mute);
@@ -48,62 +62,76 @@ body[data-version] .nf-view {
   --nf-gold: var(--b-accent);
   font-family: var(--b-font);
 }
-body[data-version] .nf-view :is(h1, h2, h3, .nf-cover b) {
-  font-family: var(--b-font);
-  font-weight: 670;
-  letter-spacing: -.025em;
-}
 body[data-version] .nf-view :is(.nf-heading h1, .nf-person h1, .nf-article h1) {
   font-size: clamp(1.4rem, 3vw, 2.1rem);
   line-height: 1.2;
   color: var(--b-text);
 }
 body[data-version] .nf-view :is(.nf-sectionhead h2, .nf-discussion h2) { font-size: 1.15rem; }
+body[data-version] .hoststrip.feedheader { margin-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+body[data-version] .feedheader .nf-write.plus-post {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 44px;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+body[data-version] .feedheader .plus-post span { display: inline; color: inherit; }
+/* Give all four community tabs a row of their own on small phones. */
+@media (max-width: 400px) {
+  body[data-version="merged"] .feedheading { display: grid; grid-template-columns: 1fr auto; gap: 0; }
+  body[data-version="merged"] .feedheading .nf-toolbar { display: contents; }
+  body[data-version="merged"] .feedheading .profile-entry { grid-area: 1 / 1; justify-self: start; }
+  body[data-version="merged"] .feedheading .plus-post { grid-area: 1 / 2; justify-self: end; }
+  body[data-version="merged"] .feedheading .nf-tabs { grid-area: 2 / 1 / 3 / 3; }
+}
 body[data-version] .nf-view .nf-tabs button { color: var(--b-mute); }
-body[data-version] .nf-view .nf-tabs button[aria-current="page"] { color: var(--b-text); border-color: var(--b-accent); }
+body[data-version] .nf-view .nf-tabs button[aria-current="page"] { position: relative; color: #fff; border-color: transparent; }
+body[data-version] .nf-view .nf-tabs button[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 24px;
+  height: 3px;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 2px;
+}
 body[data-version] .nf-view :is(.nf-pill, .nf-actions button, input, textarea, .nf-storycard, .nf-offer, .nf-stock) {
   color: var(--b-text);
   background: var(--b-panel);
   border-color: var(--b-stroke);
 }
 body[data-version] .nf-view :is(.nf-offer:hover, .nf-storycard:hover, .nf-pill:hover) { border-color: var(--b-accent); }
-body[data-version] .nf-view .nf-pill[aria-pressed="true"] { color: var(--b-accent); background: var(--broker-selected); border-color: #675779; }
-body[data-version] .nf-view .nf-cta { background: #c3adef; color: #191023; }
-body[data-version] .nf-view :is(.nf-present, .nf-initial, .nf-actions button.on) {
-  color: var(--b-accent);
-  background: #302b3d;
-  border-color: #51475f;
+body[data-version] .nf-view .nf-cta { background: #f4f4f4; color: #171717; }
+body[data-version] .nf-view :is(.nf-present, .nf-initial, .nf-actions button.on, .nf-pill[aria-pressed="true"]) {
+  color: #ededee;
+  background: #303034;
+  border-color: #505054;
 }
 body[data-version] .nf-view :is(.nf-offer strong, .nf-stock strong, .nf-cardbody .nf-kicker, .nf-follow-tools button) { color: var(--b-accent); }
-body[data-version] .nf-view :is(.nf-byline, .nf-offercopy>b, .nf-stock>span, .nf-article>p.nf-lede) { color: var(--b-text); }
-body[data-version] .nf-view :is(.nf-byline small, .nf-offercopy>small, .nf-creator small, .nf-articleby small, .nf-stock small, .nf-back) { color: var(--b-mute); }
+body[data-version] .nf-view :is(.nf-byline, .nf-offercopy>b, .nf-stock>span) { color: var(--b-text); }
+body[data-version] .nf-view :is(.nf-byline small, .nf-offercopy>small, .nf-creator small) { color: var(--b-mute); }
+body[data-version] .nf-view .nf-articleby small { color: #bdbdbd; }
+body[data-version] .nf-view :is(.nf-back,.nf-stock small) { color: #bcbcbf; }
+body[data-version] .nf-view .nf-stock { border-color: #39393c; background: #252528; }
 body[data-version] .nf-comment p,
-body[data-version] .nf-article>p { color: #d9d5e2; }
-body[data-version] .nf-article>p.nf-lede { color: var(--b-text); }
-body[data-version] .nf-view .nf-cover b { line-height: 1.15; }
-body[data-version] .nf-cover.holdings { background: linear-gradient(105deg, #393344, #302b3c); color: #eee7fc; }
-body[data-version] .nf-cover.holdings svg { color: #c6b1fa; }
-body[data-version] .nf-cover.tech { background: repeating-radial-gradient(ellipse at 104% 140%, #2c3344 0 11px, #5e667e 12px 13px, #35394a 14px 20px); color: #f4f2fb; }
-body[data-version] .nf-cover.pod { background: linear-gradient(100deg, #403349, #302a3b 60%, #4b3a52); color: #f4f2fb; }
-body[data-version] .nf-cover>span { color: #d9d3e5; }
-
-body[data-version] .nf-view .nf-tile { background-color: #363342; border-color: var(--b-stroke); color: var(--b-text); }
+body[data-version] .nf-article>p { color: #d3d3d4; }
+body[data-version] .nf-article>p.nf-lede { color: #f5f5f5; }
 body[data-version] .nf-view .nf-tile h2 {
-  font-family: var(--b-font);
-  font-size: clamp(1rem, 10.4cqw, 1.58rem);
-  font-weight: 650;
-  letter-spacing: -.025em;
-  line-height: 1.12;
+  font-size: clamp(17px, 12cqw, 30px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.045em;
 }
-body[data-version] .nf-tile-top>b { font-family: var(--b-font); font-variant-numeric: tabular-nums; }
-body[data-version] .nf-view .nf-tile-ledger { background-color: #d7d3e2; color: #252032; }
-body[data-version] .nf-tile-ledger .nf-tile-art { background: repeating-linear-gradient(0deg, transparent 0 19px, #645b7b26 19px 20px), repeating-linear-gradient(90deg, transparent 0 19px, #645b7b20 19px 20px); }
-body[data-version] .nf-tile-ledger :is(.nf-tile-top, .nf-tile-meta) { border-color: #81778f; }
-body[data-version] .nf-view .nf-tile-audio { background-color: #45354b; }
-body[data-version] .nf-tile-audio .nf-tile-art { background: repeating-radial-gradient(ellipse at 107% 1%, transparent 0 7px, #d3b2df 8px 9px, transparent 10px 15px); }
-body[data-version] .nf-view .nf-tile-tech { background-color: #2d384c; }
-body[data-version] .nf-tile-tech .nf-tile-art { background: repeating-linear-gradient(133deg, transparent 0 7px, #adb9d3 8px 9px, transparent 10px 15px); }
-body[data-version] .nf-tile-reader .nf-tile-art { background: repeating-linear-gradient(23deg, transparent 0 14px, #b1a6c7 15px 16px); }
+body[data-version] .nf-cardbody h3 { font-family: Georgia, 'Times New Roman', serif; }
 
 body[data-version] .mk-page {
   --mk-bg: var(--b-panel);
@@ -201,9 +229,9 @@ body[data-version="merged"] .navitem:hover { background: var(--b-panel); }
 body[data-version="merged"] .navitem[aria-current="page"] { background: var(--broker-selected); color: var(--b-text); }
 body[data-version="merged"] .navitem[aria-current="page"] svg { color: var(--b-accent); }
 body[data-version] .stubpad h1 { font: 690 clamp(1.6rem,3vw,2.25rem)/1.15 var(--b-font); letter-spacing: -.03em; }
-body[data-version] :is(.stubpad .btn,.nf-view .nf-write:not(.plus-post)) { color: var(--b-text); background: var(--b-panel); border-color: var(--b-stroke); }
+body[data-version] .stubpad .btn { color: var(--b-text); background: var(--b-panel); border-color: var(--b-stroke); }
 body[data-version] .stubpad .btn.primary { color: #191023; background: #c3adef; border-color: transparent; }
-body[data-version] .nf-herotype .nf-kicker { color: #e3d5ff; }
+body[data-version] .nf-herotype .nf-kicker { color: #f5f5f5; }
 body[data-version] .mk-tabs { border-color: var(--b-stroke); background: var(--b-panel); }
 body[data-version] .mk-tabs button[aria-pressed="true"] { background: var(--broker-selected); color: var(--b-text); }
 body[data-version] :is(.mk-index-info,.mk-quote-row,.mk-bookmark) { border-color: var(--b-stroke); }

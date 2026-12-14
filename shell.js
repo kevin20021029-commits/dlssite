@@ -114,11 +114,11 @@ function hostHeader(name){
   if(mode==='limited' && ['agent','research'].includes(route)) return '';
   const avatar = name ? '<img src="assets/jamie.webp" alt="">' : icon('me',21);
   const profile = '<button class="accountbtn profile-entry" aria-label="Open community profile" title="Community profile" onclick="go(\'me\')"'+(route==='me'?' aria-current="page"':'')+'><span class="pic">'+avatar+'</span></button>';
-  if(route==='home' && mode==='limited'){
+  if(route==='home'){
     const post=`<button type="button" class="nf-write plus-post" aria-label="Create a post" onclick="nfAction('compose')">${icon('plus',18)}<span>Post</span></button>`;
-    return `<header class="hoststrip feedheader group-home-header"><div class="limited-brand-row">${profile}<strong>NeuralFin</strong><span>Community</span>${post}</div><div class="nf-view feedheading">${homeFeedTabs(param)}</div></header>`;
+    if(mode==='limited') return `<header class="hoststrip feedheader group-home-header"><div class="limited-brand-row">${profile}<strong>NeuralFin</strong><span>Community</span>${post}</div><div class="nf-view feedheading">${homeFeedTabs(param)}</div></header>`;
+    return `<header class="hoststrip feedheader"><div class="nf-view feedheading">${profile}${homeFeedTabs(param,post)}</div></header>`;
   }
-  if(route==='home') return '<header class="hoststrip feedheader"><div class="nf-view feedheading">'+profile+homeFeedTabs(param)+'</div></header>';
   return '<header class="hoststrip subheader">'+profile+'<span class="contextline"><i></i> Hong Kong edition</span></header>';
 }
 function activeTab(){

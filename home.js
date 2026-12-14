@@ -134,8 +134,7 @@
     return '<button class="nf-listrow" onclick="go(\'post\',\''+id+'\')"><span><small>'+safe(a.label)+'</small><b>'+safe(a.title)+'</b><em>'+safe(a.name)+' · '+safe(a.time)+'</em></span>'+ico("chevron")+'</button>';
   }
   function head(t,sub) { return '<div class="nf-heading"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div></div>'; }
-  function tabs(current) {
-    const compose = mode === "limited" ? "" : '<button class="nf-write" aria-label="Write a post" onclick="nfAction(\'compose\')">'+ico("feather")+'<span>Post</span></button>';
+  function tabs(current, compose) {
     return '<div class="nf-toolbar"><div class="nf-tabs" role="navigation" aria-label="Community feeds">'+["Discover","Following","News","Podcasts"].map(t=>'<button '+(current===t.toLowerCase()?'aria-current="page"':'')+' onclick="go(\'home\',\''+t.toLowerCase()+'\')">'+t+'</button>').join('')+'</div>'+compose+'</div>';
   }
   function campaign(){
@@ -217,6 +216,6 @@
     if(!S.profile){pending={action:"compose"};go("social-join");return;}
     const id="reader-"+Date.now().toString(36);storeSocial().posts.unshift({id,title,body,name:S.profile});save();go("post",id);showToast("Post published");
   };
-  window.homeFeedTabs = filter => tabs(['following','news','podcasts'].includes(filter) ? filter : 'discover');
+  window.homeFeedTabs = (filter, compose = '') => tabs(['following','news','podcasts'].includes(filter) ? filter : 'discover', compose);
   window.homeView=(route,param="")=>route==="following-people" && mode==="limited" ? manageFollowing() : route==="post"?post(param):route==="me"?profile(param):route==="social-join"?join():route==="compose"?(S.profile?compose():join()):home(param);
 })();
