@@ -70,7 +70,7 @@
   function heatmap() {
     const sector = sectors[activeSector], stock = stocks.find(s => s.id === sector.stock);
     return '<section class="mk-list-card"><div class="mk-list-head"><h2>Hong Kong sectors</h2><span>Daily move</span></div><div class="mk-heat">' +
-      sectors.map((s,i) => '<button type="button" data-mk-sector="' + i + '" aria-pressed="' + (i === activeSector) + '" class="mk-heat-cell mk-cell-' + i + '"><b>' +
+      sectors.map((s,i) => '<button type="button" data-mk-sector="' + i + '" aria-pressed="' + (i === activeSector) + '" class="mk-heat-cell mk-cell-' + i + ' ' + (s.change.startsWith('+') ? 'mk-heat-up' : 'mk-heat-down') + '" style="--intensity:' + Math.min(44, 19 + 12 * Math.abs(parseFloat(s.change.replace('−','-')))) + '%"><b>' +
       s.name + '</b><span>' + s.change + '</span></button>').join('') + '</div><p class="mk-note">Tile size reflects the sector’s share of this illustrative basket.</p></section>' +
       '<section class="mk-list-card"><div class="mk-list-head"><h2>' + sector.name + '</h2><span>' + sector.share + '% weight</span></div>' +
       (stock ? stockRow(stock) : '<p class="mk-empty">Sector movement <strong class="' + colorClass(sector.change) + '">' + sector.change + '</strong> in this sample session.</p>') + '</section>';

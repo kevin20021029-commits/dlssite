@@ -58,7 +58,7 @@
     const lo=Math.min(...curve), hi=Math.max(...curve);
     const pts=curve.map((p,i)=>[i/72*w, h-10-(p-lo)/(hi-lo||1)*(h-20)]);
     const line=pts.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ');
-    return '<svg role="img" aria-label="'+stocks[t].name+' illustrative '+period+' price chart" class="mg-chart" preserveAspectRatio="none" viewBox="0 0 '+w+' '+h+'"><defs><linearGradient id="mg-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d7b784" stop-opacity=".24"/><stop offset="1" stop-color="#d7b784" stop-opacity="0"/></linearGradient></defs>'+[.2,.5,.8].map(y=>'<path d="M 0 '+h*y+' H '+w+'" stroke="#ffffff1a" stroke-dasharray="3 6"/>').join('')+'<polygon points="0,'+h+' '+line+' '+w+','+h+'" fill="url(#mg-fill)"/><polyline points="'+line+'" stroke="#e5c38d" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+    return '<svg role="img" aria-label="'+stocks[t].name+' illustrative '+period+' price chart" class="mg-chart" preserveAspectRatio="none" viewBox="0 0 '+w+' '+h+'"><defs><linearGradient id="mg-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--b-accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--b-accent)" stop-opacity="0"/></linearGradient></defs>'+[.2,.5,.8].map(y=>'<path d="M 0 '+h*y+' H '+w+'" stroke="#ffffff1a" stroke-dasharray="3 6"/>').join('')+'<polygon points="0,'+h+' '+line+' '+w+','+h+'" fill="url(#mg-fill)"/><polyline points="'+line+'" stroke="var(--b-accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
   }
   function quote(t) {
     const st=stocks[t], period=S.mPeriod||'1D', isWatched=(S.watch||[]).includes(t);

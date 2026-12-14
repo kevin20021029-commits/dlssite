@@ -2,7 +2,7 @@
 .gs-heading{margin-bottom:clamp(22px,3vw,36px)}
 .gs-unit{color:var(--gold);font-size:1rem;line-height:1.25;font-weight:650;margin:0 0 7px}
 .gs-heading h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,5.5vw,4rem);letter-spacing:-.045em;line-height:1.05;margin:0}
-.gs-intro,.gs-card-actions p,.gs-detail p,.gs-wealth-feature p{color:var(--muted);line-height:1.52}
+.gs-intro,.gs-card-actions p,.gs-detail p{color:var(--muted);line-height:1.52}
 .gs-intro{margin:10px 0 0;max-width:52ch}
 .gs-page h2{font-family:var(--serif);font-size:clamp(1.55rem,2.5vw,2.2rem);line-height:1.1;letter-spacing:-.032em;font-weight:500;margin:0 0 10px}
 .gs-card-home,.gs-holder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,42px)}
@@ -14,19 +14,11 @@
 .gs-primary{color:#2d2416;background:var(--gold);border:1px solid var(--gold)}
 .gs-secondary{color:var(--paper);background:#242428;border:1px solid #55514b}
 .gs-back{color:var(--muted);gap:4px;padding:0;margin-bottom:12px}
-.gs-detail,.gs-wealth-feature{border-radius:15px;border:1px solid #48443e;padding:clamp(20px,3.4vw,34px);background:var(--panel)}
-.gs-narrow,.gs-wealth-feature{max-width:630px}
-.gs-wealth-feature{position:relative;overflow:hidden;background:radial-gradient(110% 150% at 100% 100%,#3a3226,#242422 58%,#1d1e21)}
-.gs-wealth-feature p{max-width:42ch;margin:0 0 22px}
-.gs-wealth-mark{color:var(--gold);width:52px;height:52px;display:grid;place-items:center;border:1px solid #63513b;border-radius:14px;background:#332e25;margin-bottom:24px}
-.gs-subhead,.gs-choices legend{font-size:.94rem;font-weight:600;margin:0 0 6px}
+.gs-detail{border-radius:15px;border:1px solid #48443e;padding:clamp(20px,3.4vw,34px);background:var(--panel)}
+.gs-narrow{max-width:630px}
+.gs-subhead{font-size:.94rem;font-weight:600;margin:0 0 6px}
 .gs-balance{font-size:1.8rem;font-weight:650;letter-spacing:-.04em;vertical-align:middle}
 .gs-visibility{color:var(--gold);vertical-align:middle}
 .gs-row{display:flex;gap:16px;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:.94rem}
 .gs-row:first-of-type{margin-top:10px}.gs-row span{color:var(--muted)}
-.gs-choices{border:0;padding:0;margin:0}
-.gs-choices legend{padding:0 0 8px}
-.gs-choices label{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid var(--line);cursor:pointer}
-.gs-choices input{accent-color:var(--gold);width:17px;height:17px;margin:0}
-.gs-note{font-size:.88rem;margin:15px 0}
 @media(max-width:760px){.gs-card-home,.gs-holder{grid-template-columns:1fr}.gs-card-image{max-width:390px}.gs-holder .gs-card-image{max-width:320px}.gs-page{padding:22px 16px 24px}.gs-heading h1{font-size:2.4rem}.gs-intro{margin-top:7px}}

@@ -1,0 +1,216 @@
+/* The host uses the same design tokens as the embedded trading workspace. */
+body[data-version] {
+  --ink: var(--b-bg);
+  --panel: var(--b-panel);
+  --line: var(--b-stroke);
+  --paper: var(--b-text);
+  --muted: var(--b-mute);
+  --gold: var(--b-accent);
+  --sans: var(--b-font);
+  --serif: var(--b-font);
+  --broker-selected: #373142;
+  --broker-nav: #211e2a;
+  background: var(--b-bg);
+  color: var(--b-text);
+  font: 400 16px/1.45 var(--b-font);
+}
+body[data-version] :is(button, input, textarea, select) { font-family: var(--b-font); }
+body[data-version] :is(button, input, textarea, select, a, summary):focus-visible { outline-color: var(--b-accent); }
+body[data-version] .vendorframe { background: var(--b-bg); }
+body[data-version] #comparison {
+  background: var(--b-panel);
+  color: var(--b-text);
+  box-shadow: 0 1px 0 var(--b-stroke);
+}
+body[data-version] :is(.labname svg,.tourbtn,.contextline,.sidetail,.guidewrap p,.guidechoice small) { color: var(--b-mute); }
+body[data-version] .modegroup { background: var(--b-bg); border-color: var(--b-stroke); }
+body[data-version] .modegroup button { color: var(--b-mute); }
+body[data-version] .modegroup button[aria-pressed="true"] { background: var(--broker-selected); color: var(--b-text); box-shadow: none; }
+body[data-version] :is(.side,.phonemenu.businessnav,.phonemenu.trademenu) { background: var(--broker-nav); border-color: var(--b-stroke); }
+body[data-version] .businessnav .unit-tab,
+body[data-version] .businessnav .unit-brand { color: var(--b-mute); }
+body[data-version] .businessnav .unit-tab[aria-current="page"] { background: var(--broker-selected); color: var(--b-text); }
+body[data-version] .businessnav .unit-tab[aria-current="page"] .unit-brand { color: var(--b-accent); }
+body[data-version] .businessnav .unit-tab[aria-current="page"]::before { content: none; }
+body[data-version] :is(.side,.sidetail,#guide,.guidechoice) { border-color: var(--b-stroke); }
+body[data-version] .sidetail strong { color: var(--b-text); }
+body[data-version] :is(.contextline i) { background: var(--b-accent); }
+body[data-version] .profile-entry .pic { color: var(--b-accent); background: var(--broker-selected); border-color: #574e68; }
+body[data-version] .limited-brand-row .plus-post { color: var(--b-accent); }
+body[data-version] :is(#guide,.guidechoice) { background: var(--b-panel); }
+body[data-version] .guidewrap h2 { font: 670 1.45rem/1.25 var(--b-font); letter-spacing: -.025em; }
+body[data-version] #toast { background: #e4dfec; color: #211e2a; }
+/* NeuralFin social and market surfaces share the brokerage type and color tokens. */
+body[data-version] .nf-view {
+  --nf-fg: var(--b-text);
+  --nf-muted: var(--b-mute);
+  --nf-line: var(--b-stroke);
+  --nf-gold: var(--b-accent);
+  font-family: var(--b-font);
+}
+body[data-version] .nf-view :is(h1, h2, h3, .nf-cover b) {
+  font-family: var(--b-font);
+  font-weight: 670;
+  letter-spacing: -.025em;
+}
+body[data-version] .nf-view :is(.nf-heading h1, .nf-person h1, .nf-article h1) {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--b-text);
+}
+body[data-version] .nf-view :is(.nf-sectionhead h2, .nf-discussion h2) { font-size: 1.15rem; }
+body[data-version] .nf-view .nf-tabs button { color: var(--b-mute); }
+body[data-version] .nf-view .nf-tabs button[aria-current="page"] { color: var(--b-text); border-color: var(--b-accent); }
+body[data-version] .nf-view :is(.nf-pill, .nf-actions button, input, textarea, .nf-storycard, .nf-offer, .nf-stock) {
+  color: var(--b-text);
+  background: var(--b-panel);
+  border-color: var(--b-stroke);
+}
+body[data-version] .nf-view :is(.nf-offer:hover, .nf-storycard:hover, .nf-pill:hover) { border-color: var(--b-accent); }
+body[data-version] .nf-view .nf-pill[aria-pressed="true"] { color: var(--b-accent); background: var(--broker-selected); border-color: #675779; }
+body[data-version] .nf-view .nf-cta { background: #c3adef; color: #191023; }
+body[data-version] .nf-view :is(.nf-present, .nf-initial, .nf-actions button.on) {
+  color: var(--b-accent);
+  background: #302b3d;
+  border-color: #51475f;
+}
+body[data-version] .nf-view :is(.nf-offer strong, .nf-stock strong, .nf-cardbody .nf-kicker, .nf-follow-tools button) { color: var(--b-accent); }
+body[data-version] .nf-view :is(.nf-byline, .nf-offercopy>b, .nf-stock>span, .nf-article>p.nf-lede) { color: var(--b-text); }
+body[data-version] .nf-view :is(.nf-byline small, .nf-offercopy>small, .nf-creator small, .nf-articleby small, .nf-stock small, .nf-back) { color: var(--b-mute); }
+body[data-version] .nf-comment p,
+body[data-version] .nf-article>p { color: #d9d5e2; }
+body[data-version] .nf-article>p.nf-lede { color: var(--b-text); }
+body[data-version] .nf-view .nf-cover b { line-height: 1.15; }
+body[data-version] .nf-cover.holdings { background: linear-gradient(105deg, #393344, #302b3c); color: #eee7fc; }
+body[data-version] .nf-cover.holdings svg { color: #c6b1fa; }
+body[data-version] .nf-cover.tech { background: repeating-radial-gradient(ellipse at 104% 140%, #2c3344 0 11px, #5e667e 12px 13px, #35394a 14px 20px); color: #f4f2fb; }
+body[data-version] .nf-cover.pod { background: linear-gradient(100deg, #403349, #302a3b 60%, #4b3a52); color: #f4f2fb; }
+body[data-version] .nf-cover>span { color: #d9d3e5; }
+
+body[data-version] .nf-view .nf-tile { background-color: #363342; border-color: var(--b-stroke); color: var(--b-text); }
+body[data-version] .nf-view .nf-tile h2 {
+  font-family: var(--b-font);
+  font-size: clamp(1rem, 10.4cqw, 1.58rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+body[data-version] .nf-tile-top>b { font-family: var(--b-font); font-variant-numeric: tabular-nums; }
+body[data-version] .nf-view .nf-tile-ledger { background-color: #d7d3e2; color: #252032; }
+body[data-version] .nf-tile-ledger .nf-tile-art { background: repeating-linear-gradient(0deg, transparent 0 19px, #645b7b26 19px 20px), repeating-linear-gradient(90deg, transparent 0 19px, #645b7b20 19px 20px); }
+body[data-version] .nf-tile-ledger :is(.nf-tile-top, .nf-tile-meta) { border-color: #81778f; }
+body[data-version] .nf-view .nf-tile-audio { background-color: #45354b; }
+body[data-version] .nf-tile-audio .nf-tile-art { background: repeating-radial-gradient(ellipse at 107% 1%, transparent 0 7px, #d3b2df 8px 9px, transparent 10px 15px); }
+body[data-version] .nf-view .nf-tile-tech { background-color: #2d384c; }
+body[data-version] .nf-tile-tech .nf-tile-art { background: repeating-linear-gradient(133deg, transparent 0 7px, #adb9d3 8px 9px, transparent 10px 15px); }
+body[data-version] .nf-tile-reader .nf-tile-art { background: repeating-linear-gradient(23deg, transparent 0 14px, #b1a6c7 15px 16px); }
+
+body[data-version] .mk-page {
+  --mk-bg: var(--b-panel);
+  --mk-border: var(--b-stroke);
+  --mk-copy: var(--b-text);
+  --mk-muted: var(--b-mute);
+  --mk-gold: var(--b-accent);
+  --mk-grow: var(--b-rise);
+  --mk-fall: var(--b-fall);
+  font-family: var(--b-font);
+}
+body[data-version] .mk-map-card { background: radial-gradient(ellipse at 72% 62%, #363143, #22212c 68%); border-radius: 12px; }
+body[data-version] .mk-map-heading h2 { font: 670 1.15rem/1.35 var(--b-font); letter-spacing: -.025em; }
+body[data-version] .mk-kicker { color: var(--b-mute); }
+body[data-version] .mk-cartography>img { filter: grayscale(1) brightness(1.28); }
+body[data-version] .mk-node { background: #e9e4f4; box-shadow: 0 0 0 4px #24212cd9; }
+body[data-version] .mk-pin[aria-pressed="true"] .mk-node { background: var(--b-accent); box-shadow: 0 0 0 5px #c6b1fa42, 0 0 0 10px #c6b1fa18; }
+body[data-version] .mk-pin-label { color: var(--b-text); background: #211e2af2; }
+body[data-version] .mk-page button:focus-visible { outline-color: var(--b-accent); }
+/* Research, Card and campaign share the brokerage type and control palette. */
+body[data-version] :is(.arti-chat,.gs-page,.of-page) {
+  --arti-brand: var(--b-accent);
+  --arti-line: var(--b-stroke);
+  --of-ink: var(--b-text);
+  --of-ground: var(--b-panel);
+  --of-line: var(--b-stroke);
+  --of-gold: var(--b-accent);
+  color: var(--b-text);
+  font-family: var(--b-font);
+}
+body[data-version] :is(.arti-welcome h1,.gs-heading h1,.of-page h1) {
+  font: 690 clamp(1.6rem,3vw,2.25rem)/1.15 var(--b-font);
+  letter-spacing: -.03em;
+}
+body[data-version] .arti-chat .arti-welcome h1 {max-width: 24ch}
+body[data-version] :is(.gs-page h2,.of-page h2) {
+  font: 670 clamp(1.06rem,2vw,1.3rem)/1.3 var(--b-font);
+  letter-spacing: -.025em;
+}
+body[data-version] :is(.arti-wordmark,.gs-unit) {letter-spacing: -.025em}
+body[data-version] :is(.arti-product,.arti-demo,.gs-intro,.gs-detail p,.gs-row span,.gs-back,.of-head,.of-intro,.of-step p,.of-terms ul,.of-note,.of-option i,.of-metrics span,.of-path li p) {
+  color: var(--b-mute);
+}
+body[data-version] :is(.arti-product,.arti-followups button,.gs-detail,.gs-row,.gs-secondary,.of-minor) {border-color: var(--b-stroke)}
+body[data-version] :is(.gs-unit,.gs-visibility,.arti-chat .arti-starter:hover,.arti-starter svg) {color:var(--b-accent)}
+body[data-version] :is(.arti-chat .arti-composer,.gs-detail,.gs-secondary,.of-minor) {
+  background: var(--b-panel);
+  border-color: var(--b-stroke);
+  color: var(--b-text);
+}
+body[data-version] .arti-chat .arti-composer:focus-within {
+  border-color: var(--b-accent);
+  box-shadow: 0 0 0 2px #c6b1fa26;
+}
+body[data-version] .arti-chat textarea {color:var(--b-text); font-family:var(--b-font)}
+body[data-version] .arti-chat textarea::placeholder {color: var(--b-mute)}
+body[data-version] .arti-chat :is(.arti-starter,.arti-answer p,.arti-followups button) {color: var(--b-text)}
+body[data-version] .arti-chat .arti-source {text-decoration-color: #817293}
+body[data-version] .arti-question {background:#393444; color:var(--b-text)}
+body[data-version] .arti-foot {background:var(--b-bg)}
+body[data-version] :is(.arti-send,.gs-primary,.of-main) {
+  color: #191023;
+  background: #c3adef;
+  border-color: transparent;
+  border-radius: 9px;
+}
+body[data-version] :is(.gs-primary:hover,.of-main:hover) {background:var(--b-accent)}
+body[data-version] :is(.of-minor:hover,.of-back:hover,.arti-followups button:hover) {background:#393444}
+body[data-version] .gs-card-image {background:var(--b-panel); border-color:var(--b-stroke); border-radius:12px}
+body[data-version] .of-ticket {
+  background: linear-gradient(115deg,#e8defc,#cbb8ef 62%,#a995d2);
+  color:#24192f;
+  border-radius:12px;
+}
+body[data-version] :is(.of-ticket-kicker,.of-caption) {color:#493853}
+body[data-version] .of-ticket-art {background:repeating-radial-gradient(ellipse farthest-corner at 50% 50%,transparent 0 4px,#847196 4px 5px,transparent 5px 9px)}
+body[data-version] .of-ticket-art i {background:repeating-radial-gradient(ellipse farthest-side at 54% 45%,transparent 0 8px,#82708f 8px 9px,transparent 9px 13px)}
+body[data-version] .of-ticket-strip {color:#392c44; background:#ded0edba; border-color:#9078a7}
+body[data-version] .of-amount {
+  font: 670 clamp(2.55rem,5vw,3.8rem)/1.1 var(--b-font);
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+body[data-version] .of-amount span {font-family:inherit}
+body[data-version] .of-option[aria-pressed="true"] {background:#393444; border-color:var(--b-accent)}
+body[data-version] .of-step p strong {color:var(--b-text)}
+body[data-version] .of-stock,
+body[data-version] .of-path li::before {color:var(--b-accent); background:#302b3d; border-color:var(--b-stroke)}
+body[data-version] .of-path li:not(:last-child)::after {background:var(--b-stroke)}
+
+/* The integrated version exposes navigation, research and market tools in the host. */
+body[data-version] .wordmark small { color: var(--b-mute); }
+body[data-version="merged"] .navitem { color: var(--b-mute); }
+body[data-version="merged"] .navitem:hover { background: var(--b-panel); }
+body[data-version="merged"] .navitem[aria-current="page"] { background: var(--broker-selected); color: var(--b-text); }
+body[data-version="merged"] .navitem[aria-current="page"] svg { color: var(--b-accent); }
+body[data-version] .stubpad h1 { font: 690 clamp(1.6rem,3vw,2.25rem)/1.15 var(--b-font); letter-spacing: -.03em; }
+body[data-version] :is(.stubpad .btn,.nf-view .nf-write:not(.plus-post)) { color: var(--b-text); background: var(--b-panel); border-color: var(--b-stroke); }
+body[data-version] .stubpad .btn.primary { color: #191023; background: #c3adef; border-color: transparent; }
+body[data-version] .nf-herotype .nf-kicker { color: #e3d5ff; }
+body[data-version] .mk-tabs { border-color: var(--b-stroke); background: var(--b-panel); }
+body[data-version] .mk-tabs button[aria-pressed="true"] { background: var(--broker-selected); color: var(--b-text); }
+body[data-version] :is(.mk-index-info,.mk-quote-row,.mk-bookmark) { border-color: var(--b-stroke); }
+body[data-version] .mk-index-info { background: #19182099; }
+body[data-version] .mk-heat-cell[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--b-accent); }
+body[data-version] .mk-heat-up { background: color-mix(in srgb, var(--b-rise) var(--intensity), var(--b-bg)); }
+body[data-version] .mk-heat-down { background: color-mix(in srgb, var(--b-fall) var(--intensity), var(--b-bg)); }
+
+body[data-version] main[tabindex="-1"]:focus:not(:target) { outline: none; }
+body[data-version="merged"] .hostmain>.mg { padding: 24px clamp(16px,3vw,38px) 28px; }

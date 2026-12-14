@@ -98,16 +98,16 @@
       apply: { title: 'Open a trading account', note: 'Account opening takes place inside the DLS trading workspace.', steps: [['Watchlist', 'This is where the trading workspace opens.'], ['Assets', 'Select Assets in the bottom menu.'], ['Open account', 'Start or resume the sample application.']] },
       deposit: { title: 'Fund your trading account', note: 'Use the existing deposit flow in the DLS trading workspace.', steps: [['Watchlist', 'This is where the trading workspace opens.'], ['Assets', 'Select Assets in the bottom menu.'], ['Deposit', 'Choose HKD and follow the sample deposit steps.']] },
       funds: { title: 'Find a fund', note: 'The trading workspace opens on Watchlist.', steps: [['Markets', 'Tap Markets in the bottom menu.'], ['Funds', 'Choose Funds at the top to see the directory.']] },
-      trade: { title: 'Trade & Funds', note: 'The trading workspace opens on Watchlist.', steps: [['Stocks', 'Search by name or stock code on Watchlist.'], ['Funds', 'Tap Markets in the bottom menu, then Funds at the top.'], ['Your account', 'Open Assets for deposits, holdings and orders.']] }
     };
     const journey = ticker
       ? { title: 'View ' + symbols[ticker] + ' in Trade', note: 'The workspace opens on Watchlist. Use the stock code below to find the same security.', steps: [['Watchlist', 'Open the trading workspace.'], ['Search', 'Enter ' + ticker + ' to open the ' + symbols[ticker] + ' quote.']] }
-      : journeys[key] || journeys.trade;
+      : journeys[key];
+    if (!journey) return offer();
     return `<div class="of-page of-handoff">
       <header class="of-head"><button type="button" class="of-back" onclick="back()" aria-label="Go back">‹</button><span>Brokerage</span></header>
       <div class="of-kicker">DL Securities</div><h1>${journey.title}</h1><p class="of-intro">${journey.note}</p>
       ${ticker ? `<div class="of-stock"><span>Hong Kong</span><b>${ticker}.HK</b><span>${symbols[ticker]}</span></div>` : ''}
-      <ol class="of-path ${key === 'trade' ? 'of-destinations' : ''}">${journey.steps.map(item => `<li><div><strong>${item[0]}</strong><p>${item[1]}</p></div></li>`).join('')}</ol>
+      <ol class="of-path">${journey.steps.map(item => `<li><div><strong>${item[0]}</strong><p>${item[1]}</p></div></li>`).join('')}</ol>
       <button type="button" class="of-main" onclick="enterBroker()">Open trading workspace</button>
     </div>`;
   }
